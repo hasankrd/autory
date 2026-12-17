@@ -135,8 +135,29 @@
     } else {
       modalSite.hidden = true;
     }
+    renderVehicles(c);
     modal.hidden = false;
     modalClose.focus();
+  }
+  // Araçlar bölümü: her bilginin yanında kaynak bağlantısı
+  function renderVehicles(c) {
+    const box = document.getElementById('modal-vehicles');
+    const list = Array.isArray(c.vehicles) ? c.vehicles : [];
+    if (!list.length) { box.innerHTML = '<p class="placeholder">Bu bölüm yakında eklenecek.</p>'; return; }
+    const color = v => /^#[0-9a-fA-F]{3,6}$/.test(v || '') ? v : '#94a3b8';
+    const srcs = f => (f.sources || []).map(s => link(s.url, s.label)).filter(Boolean).join(' · ');
+    box.innerHTML = (c.vehiclesNote ? `<p class="veh-note">${esc(c.vehiclesNote)}</p>` : '') +
+      '<div class="veh-grid">' + list.map(v => `
+        <article class="veh-card">
+          <header>
+            <h3>${esc(v.name)}</h3>
+            <span class="veh-status" style="--c:${color(v.statusColor)}">${esc(v.status)}</span>
+          </header>
+          ${v.subtitle ? `<p class="veh-sub">${esc(v.subtitle)}</p>` : ''}
+          <ul class="veh-facts">${(v.facts || []).map(f => `
+            <li>${esc(f.text)} <span class="veh-src">Kaynak: ${srcs(f)}</span></li>`).join('')}
+          </ul>
+        </article>`).join('') + '</div>';
   }
   function closeModal() {
     modal.hidden = true;

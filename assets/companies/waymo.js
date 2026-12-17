@@ -14,6 +14,272 @@ window.COMPANIES.push({
   "website": "https://waymo.com/",
   "color": "#22c55e",
   "updated": "17 Aralık 2026",
+  "vehiclesNote": "Görsel kullanılmadı; araç fotoğrafları için kaynak bağlantılarına bakın.",
+  "vehicles": [
+    {
+      "name": "Ojai",
+      "subtitle": "Zeekr ile geliştirilen robotaksi",
+      "status": "Yolcu taşıyor",
+      "statusColor": "#22c55e",
+      "facts": [
+        {
+          "text": "Daha önce Zeekr RT adıyla bilinen araç, Ocak 2026'da \"Ojai\" olarak yeniden adlandırıldı.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2026/01/07/waymo-is-rebranding-its-zeekr-robotaxi/",
+              "label": "TechCrunch, 7 Oca 2026"
+            }
+          ]
+        },
+        {
+          "text": "Üreticisi Geely Holding Group'a ait Zeekr; Waymo ile ortaklık 2021'de başladı. Araç Zeekr'in SEA-M mimarisine dayanıyor.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2026/01/07/waymo-is-rebranding-its-zeekr-robotaxi/",
+              "label": "TechCrunch, 7 Oca 2026"
+            }
+          ]
+        },
+        {
+          "text": "6. nesil Waymo Driver'ı kullanan ilk araç.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2026/05/welcoming-riders-in-the-ojai/",
+              "label": "Waymo blogu, 28 May 2026"
+            }
+          ]
+        },
+        {
+          "text": "Sensörler: 13 kamera, 4 lidar, 6 radar ve dış ses alıcıları.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2026/01/07/waymo-is-rebranding-its-zeekr-robotaxi/",
+              "label": "TechCrunch, 7 Oca 2026"
+            }
+          ]
+        },
+        {
+          "text": "Kabin: alçak basamak, düz zemin, sıcaklık ve ses ayarı için üç LED ekran, Braille ve ekran okuyucu uyumu.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2026/05/welcoming-riders-in-the-ojai/",
+              "label": "Waymo blogu, 28 May 2026"
+            }
+          ]
+        },
+        {
+          "text": "19 Ağustos 2026 itibarıyla Los Angeles, Phoenix ve San Francisco'da tüm yolculara açık; ticari filoda yaklaşık 300 Ojai var.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2026/08/19/waymos-cheaper-next-gen-robotaxi-is-now-open-to-all-riders-in-these-three-cities/",
+              "label": "TechCrunch, 19 Ağu 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jaguar I-PACE",
+      "subtitle": "Tamamen elektrikli SUV",
+      "status": "Ana yolcu filosu",
+      "statusColor": "#38bdf8",
+      "facts": [
+        {
+          "text": "Mart 2020'de 5. nesil Waymo Driver'ın aracı olarak tanıtıldı.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver.html",
+              "label": "Waymo blogu, 4 Mar 2020"
+            }
+          ]
+        },
+        {
+          "text": "Lidar 360° görüş ve 300 m'nin üzerinde menzil sunuyor, yakın mesafe için 4 çevre lidarı var. Kameralar 500 m ötedeki yaya ve dur levhalarını tanıyabiliyor. Görüntüleme radarı yağmur, sis ve karda çalışıyor.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver.html",
+              "label": "Waymo blogu, 4 Mar 2020"
+            }
+          ]
+        },
+        {
+          "text": "2023'te Chrysler Pacifica'nın yerini aldı ve filo tamamen elektrikli hale geldi.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2023/03/30/waymo-retires-its-self-driving-chrysler-pacifica-minivan/",
+              "label": "TechCrunch, 30 Mar 2023"
+            }
+          ]
+        },
+        {
+          "text": "Yolcular ileride I-PACE ile Ojai arasında seçim yapabilecek.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2026/08/19/waymos-cheaper-next-gen-robotaxi-is-now-open-to-all-riders-in-these-three-cities/",
+              "label": "TechCrunch, 19 Ağu 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hyundai IONIQ 5",
+      "subtitle": "Elektrikli SUV",
+      "status": "Test ediliyor",
+      "statusColor": "#facc15",
+      "facts": [
+        {
+          "text": "Ekim 2024'te çok yıllı ortaklık duyuruldu. Araçlar Georgia'daki Hyundai Motor Group Metaplant America fabrikasında üretilip Waymo teknolojisiyle donatılacak.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2024/10/waymo-and-hyundai-enter-partnership/",
+              "label": "Waymo blogu, 4 Eki 2024"
+            }
+          ]
+        },
+        {
+          "text": "6. nesil Waymo Driver ile çalışacak.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2024/10/waymo-and-hyundai-enter-partnership/",
+              "label": "Waymo blogu, 4 Eki 2024"
+            },
+            {
+              "url": "https://blog.waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver",
+              "label": "Waymo blogu, Şubat 2026"
+            }
+          ]
+        },
+        {
+          "text": "Temmuz 2026'da Waymo, büyüyen IONIQ 5 filosunu araçta bir otonom sürüş uzmanı varken otonom sürmeye başladı. Waymo bu notta yolcu hizmeti için tarih vermedi.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/shorts/ro-den-lv-sd-tmpa/",
+              "label": "Waymo blogu, 8 Tem 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. nesil Waymo Driver",
+      "subtitle": "Otonom sürüş sistemi (araç değil)",
+      "status": "Kullanımda",
+      "statusColor": "#22c55e",
+      "facts": [
+        {
+          "text": "Şubat 2026'da tam otonom operasyonlara başladı.",
+          "sources": [
+            {
+              "url": "https://electrek.co/2026/02/12/waymo-begins-fully-autonomous-ops-with-6th-gen-driver-targets-1m-weekly-rides/",
+              "label": "Electrek, 12 Şub 2026"
+            },
+            {
+              "url": "https://blog.waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver",
+              "label": "Waymo blogu, Şubat 2026"
+            }
+          ]
+        },
+        {
+          "text": "Yeni 17 megapiksel kameralar kullanıyor; kamera sayısı 5. nesildekinin yarısından az.",
+          "sources": [
+            {
+              "url": "https://blog.waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver",
+              "label": "Waymo blogu, Şubat 2026"
+            }
+          ]
+        },
+        {
+          "text": "Görüntüleme radarı, kısa menzilli lidarlar ve siren ile hemzemin geçitleri duyan dış ses alıcıları (EAR) var. Kameralarda entegre temizleme sistemi bulunuyor.",
+          "sources": [
+            {
+              "url": "https://blog.waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver",
+              "label": "Waymo blogu, Şubat 2026"
+            }
+          ]
+        },
+        {
+          "text": "Karlı şehirlere hizmet vermek için tasarlandı. Araçlar Mesa, Arizona'daki fabrikada donatılıyor; hedef yılda on binlerce araç.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2026/05/welcoming-riders-in-the-ojai/",
+              "label": "Waymo blogu, 28 May 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chrysler Pacifica Hybrid",
+      "subtitle": "Minivan",
+      "status": "Emekli (2023)",
+      "statusColor": "#94a3b8",
+      "facts": [
+        {
+          "text": "Aralık 2016'da tanıtıldı; Waymo'nun ticarileşen ilk otonom aracıydı ve erken yolcu programında kullanıldı.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2023/03/30/waymo-retires-its-self-driving-chrysler-pacifica-minivan/",
+              "label": "TechCrunch, 30 Mar 2023"
+            }
+          ]
+        },
+        {
+          "text": "Erken yolcu programı 600 Pacifica ile başladı.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2017/06/from-post-it-note-to-prototype-journey/",
+              "label": "Waymo blogu, 12 Haz 2017"
+            }
+          ]
+        },
+        {
+          "text": "Mart 2023'te emekliye ayrıldı.",
+          "sources": [
+            {
+              "url": "https://techcrunch.com/2023/03/30/waymo-retires-its-self-driving-chrysler-pacifica-minivan/",
+              "label": "TechCrunch, 30 Mar 2023"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Firefly",
+      "subtitle": "İki kişilik prototip",
+      "status": "Emekli (2017)",
+      "statusColor": "#94a3b8",
+      "facts": [
+        {
+          "text": "Direksiyonu ve pedalı yoktu; hızı 25 mil/saat (yaklaşık 40 km/sa) ile sınırlıydı.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2017/06/from-post-it-note-to-prototype-journey/",
+              "label": "Waymo blogu, 12 Haz 2017"
+            }
+          ]
+        },
+        {
+          "text": "20 Ekim 2015'te Austin'de, Waymo'nun \"dünyanın ilk gerçek sürücüsüz yolculuğu\" dediği yolculuğu yaptı.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2017/06/from-post-it-note-to-prototype-journey/",
+              "label": "Waymo blogu, 12 Haz 2017"
+            }
+          ]
+        },
+        {
+          "text": "Haziran 2017'de emekliye ayrıldı; araçlar müzelerde sergilenmek üzere ayrıldı.",
+          "sources": [
+            {
+              "url": "https://waymo.com/blog/2017/06/from-post-it-note-to-prototype-journey/",
+              "label": "Waymo blogu, 12 Haz 2017"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "note": "Waymo kesin hizmet alanı sınırlarını yalnızca kendi haritasında gösteriyor. Bir şehre tıklayıp \"Waymo'nun resmi haritasında gör\" butonuyla o şehri Waymo'nun haritasında açabilirsiniz.",
   "sources": [
     {
