@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autory | Otonom Araçlar</title>
+  <meta name="claude:search" content="Otonom araçlar için tek sayfalık web sitesi şablonu. Koyu temalı; hareketli yol ve LiDAR noktaları olan bir giriş bölümü, teknoloji kartları, SAE sürüş otomasyon seviyeleri, proje kartları ve iletişim bölümü içerir.">
+  <meta name="description" content="Autory: otonom araç teknolojileri, sürüş otomasyon seviyeleri ve projeler.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230ea5e9'/><path d='M8 20l8-10 8 10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-mark">▲</span> Autory</a>
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#hakkinda">Hakkında</a>
+        <a href="#teknoloji">Teknoloji</a>
+        <a href="#seviyeler">Seviyeler</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#iletisim" class="btn btn-small">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="road" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <p class="eyebrow">Otonom Araç Teknolojileri</p>
+        <h1>Geleceğin sürüşü<br><span class="accent">bugün başlıyor.</span></h1>
+        <p class="lead">[Slogan / kısa açıklama buraya gelecek. Sitenin amacını bir iki cümleyle anlatın.]</p>
+        <div class="hero-actions">
+          <a href="#projeler" class="btn">Projeleri incele</a>
+          <a href="#hakkinda" class="btn btn-ghost">Daha fazla bilgi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKINDA -->
+    <section id="hakkinda" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Hakkında</p>
+          <h2>Biz kimiz?</h2>
+        </div>
+        <div>
+          <p>[Ekip, topluluk ya da projenin tanıtımı buraya gelecek. Ne üzerinde çalışıyorsunuz, hedefiniz ne, kimlere hitap ediyorsunuz?]</p>
+          <div class="stats">
+            <div><strong>[00]</strong><span>Proje</span></div>
+            <div><strong>[00]</strong><span>Ekip üyesi</span></div>
+            <div><strong>[00]</strong><span>Test km</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEKNOLOJİ -->
+    <section id="teknoloji" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Teknoloji</p>
+        <h2>Otonom bir aracın yapı taşları</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">◎</div>
+            <h3>Algılama</h3>
+            <p>Kamera, LiDAR ve radar verileriyle çevredeki nesnelerin tespiti. [Açıklamayı düzenleyin.]</p>
+          </article>
+          <article class="card">
+            <div class="icon">⌖</div>
+            <h3>Konumlama</h3>
+            <p>GNSS, IMU ve yüksek çözünürlüklü haritalarla aracın yerini bulma. [Açıklamayı düzenleyin.]</p>
+          </article>
+          <article class="card">
+            <div class="icon">⇢</div>
+            <h3>Planlama</h3>
+            <p>Rota ve hareket planlama, trafik kurallarına uygun karar verme. [Açıklamayı düzenleyin.]</p>
+          </article>
+          <article class="card">
+            <div class="icon">⟲</div>
+            <h3>Kontrol</h3>
+            <p>Direksiyon, gaz ve fren komutlarıyla planın uygulanması. [Açıklamayı düzenleyin.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEVİYELER -->
+    <section id="seviyeler" class="section">
+      <div class="container">
+        <p class="eyebrow">Sürüş otomasyon seviyeleri</p>
+        <h2>Seviye 0'dan Seviye 5'e</h2>
+        <p class="muted">SAE J3016 standardındaki sınıflandırmaya göre özetlenmiştir.</p>
+        <ol class="levels">
+          <li><span class="lvl">0</span><div><h4>Otomasyon yok</h4><p>Uyarı ve anlık müdahale sistemleri olabilir; sürüşü sürücü yapar.</p></div></li>
+          <li><span class="lvl">1</span><div><h4>Sürücü desteği</h4><p>Direksiyon <em>veya</em> hız kontrolünde destek (ör. adaptif hız sabitleyici).</p></div></li>
+          <li><span class="lvl">2</span><div><h4>Kısmi otomasyon</h4><p>Direksiyon <em>ve</em> hız birlikte desteklenir; sürücü sürekli denetler.</p></div></li>
+          <li><span class="lvl">3</span><div><h4>Koşullu otomasyon</h4><p>Sistem belirli koşullarda sürer; istendiğinde sürücü devralmalıdır.</p></div></li>
+          <li><span class="lvl">4</span><div><h4>Yüksek otomasyon</h4><p>Tanımlı koşullarda sürücü müdahalesi gerekmez (ör. robotaksi bölgeleri).</p></div></li>
+          <li><span class="lvl">5</span><div><h4>Tam otomasyon</h4><p>Her koşulda, her yerde sürücüsüz sürüş.</p></div></li>
+        </ol>
+        <p class="source">Kaynak: <a href="https://saemobilus.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" target="_blank" rel="noopener">SAE J3016 – Taxonomy and Definitions for Terms Related to Driving Automation Systems</a></p>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="projeler" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Projeler</p>
+        <h2>Üzerinde çalıştıklarımız</h2>
+        <div class="cards cards-3">
+          <article class="card project">
+            <div class="thumb"></div>
+            <span class="tag">[Etiket]</span>
+            <h3>[Proje adı 1]</h3>
+            <p>[Kısa proje açıklaması.]</p>
+            <a href="#" class="link">Detaylar →</a>
+          </article>
+          <article class="card project">
+            <div class="thumb t2"></div>
+            <span class="tag">[Etiket]</span>
+            <h3>[Proje adı 2]</h3>
+            <p>[Kısa proje açıklaması.]</p>
+            <a href="#" class="link">Detaylar →</a>
+          </article>
+          <article class="card project">
+            <div class="thumb t3"></div>
+            <span class="tag">[Etiket]</span>
+            <h3>[Proje adı 3]</h3>
+            <p>[Kısa proje açıklaması.]</p>
+            <a href="#" class="link">Detaylar →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="section">
+      <div class="container contact">
+        <h2>Bizimle iletişime geçin</h2>
+        <p class="muted">[İletişim açıklaması. E-posta, sosyal medya ya da form bilgileri buraya.]</p>
+        <a href="mailto:ornek@ornek.com" class="btn">ornek@ornek.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Autory</span>
+      <span class="muted">GitHub Pages ile yayınlanmıştır.</span>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
