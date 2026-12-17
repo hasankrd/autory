@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Autory | Otonom Araçlar</title>
-  <meta name="claude:search" content="Otonom araçlar için tek sayfalık web sitesi şablonu. Koyu temalı; hareketli yol ve LiDAR noktaları olan bir giriş bölümü, teknoloji kartları, SAE sürüş otomasyon seviyeleri, proje kartları ve iletişim bölümü içerir.">
+  <meta name="claude:search" content="Otonom araçlar için tek sayfalık web sitesi şablonu. Koyu temalı; hareketli yol ve LiDAR noktaları olan bir giriş bölümü, teknoloji kartları, SAE sürüş otomasyon seviyeleri, işaretli konum ve bölgeler içeren bir dünya haritası, proje kartları ve iletişim bölümü içerir.">
   <meta name="description" content="Autory: otonom araç teknolojileri, sürüş otomasyon seviyeleri ve projeler.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230ea5e9'/><path d='M8 20l8-10 8 10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
@@ -18,6 +19,7 @@
         <a href="#hakkinda">Hakkında</a>
         <a href="#teknoloji">Teknoloji</a>
         <a href="#seviyeler">Seviyeler</a>
+        <a href="#harita">Harita</a>
         <a href="#projeler">Projeler</a>
         <a href="#iletisim" class="btn btn-small">İletişim</a>
       </nav>
@@ -105,8 +107,24 @@
       </div>
     </section>
 
+    <!-- HARİTA -->
+    <section id="harita" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Dünya haritası</p>
+        <h2>Nerelerdeyiz?</h2>
+        <p class="muted">[Harita açıklaması buraya gelecek.] Şu an gösterilen konum ve bölgeler örnektir.</p>
+        <div class="map-wrap">
+          <div id="world-map" role="region" aria-label="Dünya haritası"></div>
+          <aside class="map-side">
+            <div id="map-legend" class="map-legend"></div>
+            <ul id="map-list" class="map-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJELER -->
-    <section id="projeler" class="section section-alt">
+    <section id="projeler" class="section">
       <div class="container">
         <p class="eyebrow">Projeler</p>
         <h2>Üzerinde çalıştıklarımız</h2>
@@ -154,5 +172,8 @@
   </footer>
 
   <script src="assets/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/map-data.js"></script>
+  <script src="assets/map.js"></script>
 </body>
 </html>
