@@ -170,3 +170,5 @@ h3 { font-size: 1.15rem; margin-bottom: 8px; }
   #world-map { height: 400px; }
   .map-side { max-height: none; }
 }
+/* OSM karolarını koyu temaya uydur */
+.dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6); }

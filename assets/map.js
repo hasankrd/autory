@@ -11,10 +11,10 @@
     scrollWheelZoom: false
   }).setView([30, 15], 2);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 19
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları',
+    maxZoom: 19,
+    className: 'dark-tiles'
   }).addTo(map);
 
   // Haritaya tıklanınca tekerlekle yakınlaştırma açılsın (sayfa kaydırmayı engellememek için)
