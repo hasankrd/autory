@@ -1,57 +1,361 @@
-// HARİTA VERİLERİ
-// Yeni konum veya bölge eklemek için aşağıdaki listelere öğe ekleyin.
-// Koordinatlar [enlem, boylam] biçimindedir (Google Haritalar'da bir noktaya
-// sağ tıklayınca görünen ilk iki sayı).
-//
-// Şu an listedekiler ÖRNEKTİR; gerçek veriler gelince değiştirilecek.
+// HARİTA VERİLERİ: Waymo hizmet alanları
+// Kaynaklar aşağıdaki "sources" listesinde; her konumun kendi "source" bağlantısı var.
+// Yeni nokta için "locations", çokgen bölge için "regions" listesine öğe ekleyin.
+// Koordinatlar [enlem, boylam] biçimindedir. Şehir koordinatları şehir merkezidir (yaklaşık).
+// regions öğesi örneği: { name, category, description, source, polygon: [[enlem, boylam], ...] }
 
 window.MAP_DATA = {
-  // Noktasal konumlar
-  locations: [
+  "updated": "17 Aralık 2026",
+  "note": "Waymo hizmet alanlarının tam sınırlarını açık veri olarak yayınlamıyor (yalnızca harita görseli var). Bu yüzden her şehir, merkezine konan bir işaretle gösteriliyor.",
+  "sources": [
     {
-      name: "Örnek konum: İstanbul",
-      coords: [41.0082, 28.9784],
-      category: "Test alanı",
-      description: "Bu bir örnek işarettir. Açıklamayı buraya yazın."
+      "label": "Waymo – Where you can go",
+      "url": "https://waymo.com/whereyoucango"
     },
     {
-      name: "Örnek konum: San Francisco",
-      coords: [37.7749, -122.4194],
-      category: "Operasyon",
-      description: "Bu bir örnek işarettir."
+      "label": "Waymo – Rides (Serving Riders In / Up Next)",
+      "url": "https://waymo.com/rides/"
     },
     {
-      name: "Örnek konum: Tokyo",
-      coords: [35.6762, 139.6503],
-      category: "Ar-Ge",
-      description: "Bu bir örnek işarettir."
+      "label": "Waymo – FAQ",
+      "url": "https://waymo.com/faq/"
+    },
+    {
+      "label": "Waymo Blog, 8 Ara 2026 – Tatil öncesi genişleme",
+      "url": "https://waymo.com/blog/shorts/holidays-expansion-26/"
+    },
+    {
+      "label": "Waymo Blog, 27 Eki 2026 – Yeni bölgeler",
+      "url": "https://waymo.com/blog/shorts/more-places/"
     }
   ],
-
-  // Bölgeler: köşe noktalarıyla çizilen çokgenler
-  regions: [
+  "locations": [
     {
-      name: "Örnek bölge: Marmara",
-      category: "Operasyon",
-      description: "Bu bir örnek bölgedir. Köşe noktalarını değiştirerek şeklini ayarlayın.",
-      polygon: [
-        [41.6, 26.6], [41.6, 30.4], [40.1, 30.4], [40.1, 26.6]
-      ]
+      "name": "Dallas, TX",
+      "coords": [
+        32.7767,
+        -96.797
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir; University Park'tan South Dallas'a kadar. Aralık 2026'da kuzeye genişledi.",
+      "source": "https://waymo.com/whereyoucango"
     },
     {
-      name: "Örnek bölge: Batı Avrupa",
-      category: "Test alanı",
-      description: "Bu bir örnek bölgedir.",
-      polygon: [
-        [53.5, -4.5], [54.5, 9.5], [47.5, 13.0], [43.5, 7.5], [43.5, -1.5]
-      ]
+      "name": "Los Angeles, CA",
+      "coords": [
+        34.0522,
+        -118.2437
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet, 120 mil²'den (~310 km²) büyük alan; Santa Monica'dan Echo Park'a kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Miami, FL",
+      "coords": [
+        25.7617,
+        -80.1918
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Miami Beach'ten West Miami'ye kadar. Aralık 2026'da batıya ve Doral'a genişledi.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Nashville, TN",
+      "coords": [
+        36.1627,
+        -86.7816
+      ],
+      "category": "Herkese açık",
+      "description": "Herkese açık; Maplewood Heights'tan South Nashville'e kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Orlando, FL",
+      "coords": [
+        28.5383,
+        -81.3792
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Callahan'dan Southchase'e kadar. Aralık 2026'da batı ve güneye genişledi.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Phoenix, AZ",
+      "coords": [
+        33.4484,
+        -112.074
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Phoenix metropol alanında 315 mil² (~816 km²).",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "San Antonio, TX",
+      "coords": [
+        29.4241,
+        -98.4936
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "San Diego, CA",
+      "coords": [
+        32.7157,
+        -117.1611
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "San Francisco Körfez Bölgesi, CA",
+      "coords": [
+        37.5585,
+        -122.2711
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; San Francisco'dan San Jose'ye kadar yarımada boyunca.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Tampa, FL",
+      "coords": [
+        27.9506,
+        -82.4572
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir. Aralık 2026'da alan neredeyse iki katına çıktı (Ballast Point'ten Uptown'a).",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Denver, CO",
+      "coords": [
+        39.7392,
+        -104.9903
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Houston, TX",
+      "coords": [
+        29.7604,
+        -95.3698
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor. Aralık 2026'da şehir merkezinin doğusuna ve The Heights'a genişledi.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Las Vegas, NV",
+      "coords": [
+        36.1699,
+        -115.1398
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor. Kasım 2026'da kuzeye (Downtown, Fremont Street, Arts District) genişledi.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Atlanta, GA",
+      "coords": [
+        33.749,
+        -84.388
+      ],
+      "category": "Uber üzerinden",
+      "description": "Yalnızca Uber uygulamasıyla; South Atlanta'dan Downtown ve Buckhead'e kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Austin, TX",
+      "coords": [
+        30.2672,
+        -97.7431
+      ],
+      "category": "Uber üzerinden",
+      "description": "Yalnızca Uber uygulamasıyla; Kuzey Austin'den Güney Austin'e kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Baltimore, MD",
+      "coords": [
+        39.2904,
+        -76.6122
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Boston, MA",
+      "coords": [
+        42.3601,
+        -71.0589
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Charlotte, NC",
+      "coords": [
+        35.2271,
+        -80.8431
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Chicago, IL",
+      "coords": [
+        41.8781,
+        -87.6298
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Detroit, MI",
+      "coords": [
+        42.3314,
+        -83.0458
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Londra, Birleşik Krallık",
+      "coords": [
+        51.5074,
+        -0.1278
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Minneapolis, MN",
+      "coords": [
+        44.9778,
+        -93.265
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "New Orleans, LA",
+      "coords": [
+        29.9511,
+        -90.0715
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "New York, NY",
+      "coords": [
+        40.7128,
+        -74.006
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Philadelphia, PA",
+      "coords": [
+        39.9526,
+        -75.1652
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Pittsburgh, PA",
+      "coords": [
+        40.4406,
+        -79.9959
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Portland, OR",
+      "coords": [
+        45.5152,
+        -122.6784
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Sacramento, CA",
+      "coords": [
+        38.5816,
+        -121.4944
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Seattle, WA",
+      "coords": [
+        47.6062,
+        -122.3321
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "St. Louis, MO",
+      "coords": [
+        38.627,
+        -90.1994
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Tokyo, Japonya",
+      "coords": [
+        35.6762,
+        139.6503
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Washington, DC",
+      "coords": [
+        38.9072,
+        -77.0369
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
     }
   ],
-
-  // Kategori renkleri (lejant ve işaretler bunu kullanır)
-  categories: {
-    "Test alanı": "#22d3ee",
-    "Operasyon": "#0ea5e9",
-    "Ar-Ge": "#a3e635"
+  "regions": [],
+  "categories": {
+    "Herkese açık": "#22c55e",
+    "Kademeli açılıyor": "#facc15",
+    "Uber üzerinden": "#38bdf8",
+    "Sıradaki şehirler": "#a78bfa"
   }
 };

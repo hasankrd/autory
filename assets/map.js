@@ -1,9 +1,15 @@
 // Dünya haritası (Leaflet). Veriler assets/map-data.js dosyasından gelir.
 {
-  const data = window.MAP_DATA || { locations: [], regions: [], categories: {} };
+  const data = window.MAP_DATA || { locations: [], regions: [], categories: {}, sources: [] };
+  const regions = data.regions || [];
   const colorOf = c => data.categories[c] || '#0ea5e9';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const popup = it => `<strong>${esc(it.name)}</strong><br><span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span><p>${esc(it.description)}</p>`;
+  const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '';
+  const link = (u, text) => safeUrl(u) ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
+  const popup = it => `<strong>${esc(it.name)}</strong><br>` +
+    `<span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span>` +
+    `<p>${esc(it.description)}</p>` +
+    (safeUrl(it.source) ? `<p class="pop-src">Kaynak: ${link(it.source, it.source.replace(/^https:\/\//, ''))}</p>` : '');
 
   const map = L.map('world-map', {
     worldCopyJump: true,
@@ -19,7 +25,7 @@
     if (map.getZoom() < map.getMinZoom()) map.setZoom(map.getMinZoom());
   };
   fitMinZoom();
-  map.setView([25, 10], Math.max(2, map.getMinZoom()));
+  map.setView([30, -40], Math.max(2, map.getMinZoom()));
   window.addEventListener('resize', fitMinZoom);
 
   // Uydu görüntüsü (Esri World Imagery)
@@ -45,7 +51,7 @@
 
   const layers = [];
 
-  data.regions.forEach(r => {
+  regions.forEach(r => {
     const layer = L.polygon(r.polygon, {
       color: colorOf(r.category), weight: 2, fillOpacity: 0.18
     }).bindPopup(popup(r)).addTo(map);
@@ -54,27 +60,41 @@
 
   data.locations.forEach(p => {
     const layer = L.circleMarker(p.coords, {
-      radius: 8, color: '#fff', weight: 2, fillColor: colorOf(p.category), fillOpacity: 1
-    }).bindPopup(popup(p)).addTo(map);
+      radius: 7, color: '#fff', weight: 2, fillColor: colorOf(p.category), fillOpacity: 1
+    }).bindPopup(popup(p)).bindTooltip(esc(p.name), { direction: 'top', offset: [0, -6] }).addTo(map);
     layers.push({ item: p, layer, type: 'Konum' });
   });
 
-  // Lejant
+  // Lejant (her kategoride kaç öğe var)
+  const count = c => layers.filter(l => l.item.category === c).length;
   document.getElementById('map-legend').innerHTML = Object.entries(data.categories)
-    .map(([name, color]) => `<span><i style="background:${color}"></i>${esc(name)}</span>`).join('');
+    .map(([name, color]) => `<span><i style="background:${color}"></i>${esc(name)} (${count(name)})</span>`).join('');
 
-  // Yan liste: tıklanınca o konuma/bölgeye git
+  // Kategoriye göre gruplanmış liste: tıklanınca o konuma/bölgeye git
   const list = document.getElementById('map-list');
-  list.innerHTML = layers.map((l, i) =>
-    `<li><button type="button" data-i="${i}"><i style="background:${colorOf(l.item.category)}"></i><span>${esc(l.item.name)}<small>${l.type} · ${esc(l.item.category)}</small></span></button></li>`
-  ).join('');
+  list.innerHTML = Object.keys(data.categories).map(cat => {
+    const rows = layers.map((l, i) => [l, i]).filter(([l]) => l.item.category === cat);
+    if (!rows.length) return '';
+    return `<li class="group">${esc(cat)}</li>` + rows.map(([l, i]) =>
+      `<li><button type="button" data-i="${i}"><i style="background:${colorOf(cat)}"></i><span>${esc(l.item.name)}</span></button></li>`
+    ).join('');
+  }).join('');
   list.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     const { layer } = layers[b.dataset.i];
-    if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 7, padding: [30, 30] });
-    else map.setView(layer.getLatLng(), 8);
+    if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [30, 30] });
+    else map.setView(layer.getLatLng(), 9);
     layer.openPopup();
     if (window.innerWidth <= 640) { panel.classList.add('collapsed'); toggle.setAttribute('aria-expanded', false); }
   });
+
+  // Not, güncelleme tarihi ve kaynaklar
+  const info = document.getElementById('map-info');
+  if (info) {
+    info.innerHTML =
+      (data.note ? `<p>${esc(data.note)}</p>` : '') +
+      (data.updated ? `<p>Son güncelleme: ${esc(data.updated)}</p>` : '') +
+      ((data.sources || []).length ? `<p class="src-title">Kaynaklar</p><ul>${data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('')}</ul>` : '');
+  }
 }

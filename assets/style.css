@@ -62,3 +62,13 @@ body {
 @media (max-width: 640px) {
   .panel { top: 10px; left: 10px; right: 10px; width: auto; max-height: 50%; }
 }
+
+/* Waymo verisi için eklemeler */
+.logo small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.map-list .group { font-size: .75rem; font-weight: 600; color: var(--muted); padding: 12px 10px 4px; }
+.map-list button { min-height: 36px; padding: 6px 10px; }
+.map-info { font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding: 12px 4px 0; display: grid; gap: 8px; }
+.map-info ul { list-style: none; display: grid; gap: 4px; }
+.map-info a, .pop-src a { color: var(--accent); text-decoration: underline; }
+.map-info .src-title { color: var(--text); font-weight: 600; }
+.pop-src { font-size: .78rem; }
