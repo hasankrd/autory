@@ -2,2468 +2,378 @@
 // Kaynaklar aşağıdaki "sources" listesinde; her konumun kendi "source" bağlantısı var.
 // Yeni nokta için "locations", çokgen bölge için "regions" listesine öğe ekleyin.
 // Koordinatlar [enlem, boylam] biçimindedir. Şehir koordinatları şehir merkezidir (yaklaşık).
-// "area": yaklaşık hizmet alanı çokgeni ([[enlem, boylam], ...] listeleri); "areaBasis": nasıl çizildiği.
 // regions öğesi örneği: { name, category, description, source, polygon: [[enlem, boylam], ...] }
 
 window.MAP_DATA = {
- "updated": "17 Aralık 2026",
- "note": "Kesikli çizgiyle çizilmiş renkli alanlar YAKLAŞIKTIR. Waymo kesin sınırları açık veri olarak yayınlamıyor ve sitesindeki haritanın kopyalanmasına izin vermiyor. Alanlar, Waymo'nun yazılı olarak adını verdiği semt ve yerlerin OpenStreetMap sınırlarını çevreleyen bir zarf olarak çizildi. Kesin sınırlar için Waymo'nun resmi haritasına bakın.",
- "sources": [
-  {
-   "label": "Waymo – Where you can go",
-   "url": "https://waymo.com/whereyoucango"
-  },
-  {
-   "label": "Waymo – Rides (Serving Riders In / Up Next)",
-   "url": "https://waymo.com/rides/"
-  },
-  {
-   "label": "Waymo – FAQ",
-   "url": "https://waymo.com/faq/"
-  },
-  {
-   "label": "Waymo Blog, 8 Ara 2026 – Tatil öncesi genişleme",
-   "url": "https://waymo.com/blog/shorts/holidays-expansion-26/"
-  },
-  {
-   "label": "Waymo Blog, 27 Eki 2026 – Yeni bölgeler",
-   "url": "https://waymo.com/blog/shorts/more-places/"
-  },
-  {
-   "label": "Waymo Blog, Şub 2026 – Dallas, Houston, San Antonio, Orlando",
-   "url": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
-  },
-  {
-   "label": "Waymo Blog, Eyl 2026 – Las Vegas",
-   "url": "https://waymo.com/blog/2026/09/ride-in-las-vegas/"
-  },
-  {
-   "label": "Yaklaşık alanlar için sınırlar: © OpenStreetMap katkıcıları (ODbL)",
-   "url": "https://www.openstreetmap.org/copyright"
+  "updated": "17 Aralık 2026",
+  "note": "Waymo kesin hizmet alanı sınırlarını yalnızca kendi haritasında gösteriyor. Bir şehre tıklayıp \"Hizmet alanını Waymo'nun resmi haritasında gör\" bağlantısıyla tam sınırları açabilirsiniz.",
+  "sources": [
+    {
+      "label": "Waymo – Where you can go",
+      "url": "https://waymo.com/whereyoucango"
+    },
+    {
+      "label": "Waymo – Rides (Serving Riders In / Up Next)",
+      "url": "https://waymo.com/rides/"
+    },
+    {
+      "label": "Waymo – FAQ",
+      "url": "https://waymo.com/faq/"
+    },
+    {
+      "label": "Waymo Blog, 8 Ara 2026 – Tatil öncesi genişleme",
+      "url": "https://waymo.com/blog/shorts/holidays-expansion-26/"
+    },
+    {
+      "label": "Waymo Blog, 27 Eki 2026 – Yeni bölgeler",
+      "url": "https://waymo.com/blog/shorts/more-places/"
+    },
+    {
+      "label": "Waymo Blog, Şub 2026 – Dallas, Houston, San Antonio, Orlando",
+      "url": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
+    },
+    {
+      "label": "Waymo Blog, Eyl 2026 – Las Vegas",
+      "url": "https://waymo.com/blog/2026/09/ride-in-las-vegas/"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Dallas, TX",
+      "coords": [
+        32.7767,
+        -96.797
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir; University Park'tan South Dallas'a kadar. Aralık 2026'da kuzeye genişledi.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
+    },
+    {
+      "name": "Los Angeles, CA",
+      "coords": [
+        34.0522,
+        -118.2437
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet, 120 mil²'den (~310 km²) büyük alan; Santa Monica'dan Echo Park'a kadar.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/more-places/"
+    },
+    {
+      "name": "Miami, FL",
+      "coords": [
+        25.7617,
+        -80.1918
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Miami Beach'ten West Miami'ye kadar. Aralık 2026'da batıya ve Doral'a genişledi.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/holidays-expansion-26/"
+    },
+    {
+      "name": "Nashville, TN",
+      "coords": [
+        36.1627,
+        -86.7816
+      ],
+      "category": "Herkese açık",
+      "description": "Herkese açık; Maplewood Heights'tan South Nashville'e kadar.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/more-places/"
+    },
+    {
+      "name": "Orlando, FL",
+      "coords": [
+        28.5383,
+        -81.3792
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Callahan'dan Southchase'e kadar. Aralık 2026'da batı ve güneye genişledi.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Phoenix, AZ",
+      "coords": [
+        33.4484,
+        -112.074
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; Phoenix metropol alanında 315 mil² (~816 km²).",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "San Antonio, TX",
+      "coords": [
+        29.4241,
+        -98.4936
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "San Diego, CA",
+      "coords": [
+        32.7157,
+        -117.1611
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/more-places/"
+    },
+    {
+      "name": "San Francisco Körfez Bölgesi, CA",
+      "coords": [
+        37.5585,
+        -122.2711
+      ],
+      "category": "Herkese açık",
+      "description": "7/24 hizmet; San Francisco'dan San Jose'ye kadar yarımada boyunca.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/more-places/"
+    },
+    {
+      "name": "Tampa, FL",
+      "coords": [
+        27.9506,
+        -82.4572
+      ],
+      "category": "Herkese açık",
+      "description": "Herkes 7/24 binebilir. Aralık 2026'da alan neredeyse iki katına çıktı (Ballast Point'ten Uptown'a).",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/shorts/holidays-expansion-26/"
+    },
+    {
+      "name": "Denver, CO",
+      "coords": [
+        39.7392,
+        -104.9903
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Houston, TX",
+      "coords": [
+        29.7604,
+        -95.3698
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor. Aralık 2026'da şehir merkezinin doğusuna ve The Heights'a genişledi.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
+    },
+    {
+      "name": "Las Vegas, NV",
+      "coords": [
+        36.1699,
+        -115.1398
+      ],
+      "category": "Kademeli açılıyor",
+      "description": "Yolcular kademeli olarak ekleniyor. Kasım 2026'da kuzeye (Downtown, Fremont Street, Arts District) genişledi.",
+      "source": "https://waymo.com/whereyoucango",
+      "source2": "https://waymo.com/blog/2026/09/ride-in-las-vegas/"
+    },
+    {
+      "name": "Atlanta, GA",
+      "coords": [
+        33.749,
+        -84.388
+      ],
+      "category": "Uber üzerinden",
+      "description": "Yalnızca Uber uygulamasıyla; South Atlanta'dan Downtown ve Buckhead'e kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Austin, TX",
+      "coords": [
+        30.2672,
+        -97.7431
+      ],
+      "category": "Uber üzerinden",
+      "description": "Yalnızca Uber uygulamasıyla; Kuzey Austin'den Güney Austin'e kadar.",
+      "source": "https://waymo.com/whereyoucango"
+    },
+    {
+      "name": "Baltimore, MD",
+      "coords": [
+        39.2904,
+        -76.6122
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Boston, MA",
+      "coords": [
+        42.3601,
+        -71.0589
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Charlotte, NC",
+      "coords": [
+        35.2271,
+        -80.8431
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Chicago, IL",
+      "coords": [
+        41.8781,
+        -87.6298
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Detroit, MI",
+      "coords": [
+        42.3314,
+        -83.0458
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Londra, Birleşik Krallık",
+      "coords": [
+        51.5074,
+        -0.1278
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Minneapolis, MN",
+      "coords": [
+        44.9778,
+        -93.265
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "New Orleans, LA",
+      "coords": [
+        29.9511,
+        -90.0715
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "New York, NY",
+      "coords": [
+        40.7128,
+        -74.006
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Philadelphia, PA",
+      "coords": [
+        39.9526,
+        -75.1652
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Pittsburgh, PA",
+      "coords": [
+        40.4406,
+        -79.9959
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Portland, OR",
+      "coords": [
+        45.5152,
+        -122.6784
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Sacramento, CA",
+      "coords": [
+        38.5816,
+        -121.4944
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Seattle, WA",
+      "coords": [
+        47.6062,
+        -122.3321
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "St. Louis, MO",
+      "coords": [
+        38.627,
+        -90.1994
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Tokyo, Japonya",
+      "coords": [
+        35.6762,
+        139.6503
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    },
+    {
+      "name": "Washington, DC",
+      "coords": [
+        38.9072,
+        -77.0369
+      ],
+      "category": "Sıradaki şehirler",
+      "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
+      "source": "https://waymo.com/rides/"
+    }
+  ],
+  "regions": [],
+  "categories": {
+    "Herkese açık": "#22c55e",
+    "Kademeli açılıyor": "#facc15",
+    "Uber üzerinden": "#38bdf8",
+    "Sıradaki şehirler": "#a78bfa"
   }
- ],
- "locations": [
-  {
-   "name": "Dallas, TX",
-   "coords": [
-    32.7767,
-    -96.797
-   ],
-   "category": "Herkese açık",
-   "description": "Herkes 7/24 binebilir; University Park'tan South Dallas'a kadar. Aralık 2026'da kuzeye genişledi.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      32.7414,
-      -96.8272
-     ],
-     [
-      32.7438,
-      -96.8337
-     ],
-     [
-      32.7497,
-      -96.8359
-     ],
-     [
-      32.8606,
-      -96.8199
-     ],
-     [
-      32.8732,
-      -96.8063
-     ],
-     [
-      32.873,
-      -96.7807
-     ],
-     [
-      32.8578,
-      -96.7655
-     ],
-     [
-      32.7703,
-      -96.7541
-     ],
-     [
-      32.7471,
-      -96.7701
-     ],
-     [
-      32.7414,
-      -96.8272
-     ]
-    ]
-   ],
-   "areaBasis": "University Park, South Dallas, Downtown Dallas, Bishop Arts District",
-   "source2": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
-  },
-  {
-   "name": "Los Angeles, CA",
-   "coords": [
-    34.0522,
-    -118.2437
-   ],
-   "category": "Herkese açık",
-   "description": "7/24 hizmet, 120 mil²'den (~310 km²) büyük alan; Santa Monica'dan Echo Park'a kadar.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      33.7749,
-      -118.3243
-     ],
-     [
-      33.773,
-      -118.3353
-     ],
-     [
-      33.7952,
-      -118.4857
-     ],
-     [
-      33.7989,
-      -118.4913
-     ],
-     [
-      33.9837,
-      -118.5614
-     ],
-     [
-      33.9894,
-      -118.5596
-     ],
-     [
-      34.0443,
-      -118.5145
-     ],
-     [
-      34.0572,
-      -118.4989
-     ],
-     [
-      34.0859,
-      -118.2577
-     ],
-     [
-      34.0821,
-      -118.2499
-     ],
-     [
-      34.0462,
-      -118.2443
-     ],
-     [
-      33.8005,
-      -118.301
-     ],
-     [
-      33.7749,
-      -118.3243
-     ]
-    ]
-   ],
-   "areaBasis": "Santa Monica, Echo Park, Downtown LA, Torrance (Güney Körfez)",
-   "source2": "https://waymo.com/blog/shorts/more-places/"
-  },
-  {
-   "name": "Miami, FL",
-   "coords": [
-    25.7617,
-    -80.1918
-   ],
-   "category": "Herkese açık",
-   "description": "7/24 hizmet; Miami Beach'ten West Miami'ye kadar. Aralık 2026'da batıya ve Doral'a genişledi.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      25.744,
-      -80.1243
-     ],
-     [
-      25.7397,
-      -80.1314
-     ],
-     [
-      25.7406,
-      -80.3065
-     ],
-     [
-      25.7754,
-      -80.3733
-     ],
-     [
-      25.7918,
-      -80.3921
-     ],
-     [
-      25.858,
-      -80.3947
-     ],
-     [
-      25.8632,
-      -80.3877
-     ],
-     [
-      25.8804,
-      -80.1385
-     ],
-     [
-      25.88,
-      -80.112
-     ],
-     [
-      25.8748,
-      -80.1075
-     ],
-     [
-      25.8515,
-      -80.1035
-     ],
-     [
-      25.8179,
-      -80.1022
-     ],
-     [
-      25.7599,
-      -80.1161
-     ],
-     [
-      25.744,
-      -80.1243
-     ]
-    ]
-   ],
-   "areaBasis": "Miami Beach, West Miami, Doral, Downtown Miami",
-   "source2": "https://waymo.com/blog/shorts/holidays-expansion-26/"
-  },
-  {
-   "name": "Nashville, TN",
-   "coords": [
-    36.1627,
-    -86.7816
-   ],
-   "category": "Herkese açık",
-   "description": "Herkese açık; Maplewood Heights'tan South Nashville'e kadar.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      36.078,
-      -86.7322
-     ],
-     [
-      36.0769,
-      -86.7481
-     ],
-     [
-      36.0801,
-      -86.7535
-     ],
-     [
-      36.1712,
-      -86.8065
-     ],
-     [
-      36.1776,
-      -86.8037
-     ],
-     [
-      36.2378,
-      -86.7307
-     ],
-     [
-      36.236,
-      -86.7255
-     ],
-     [
-      36.2305,
-      -86.7226
-     ],
-     [
-      36.088,
-      -86.7237
-     ],
-     [
-      36.078,
-      -86.7322
-     ]
-    ]
-   ],
-   "areaBasis": "Maplewood, South Nashville, Downtown Nashville, Nashville Zoo",
-   "source2": "https://waymo.com/blog/shorts/more-places/"
-  },
-  {
-   "name": "Orlando, FL",
-   "coords": [
-    28.5383,
-    -81.3792
-   ],
-   "category": "Herkese açık",
-   "description": "7/24 hizmet; Callahan'dan Southchase'e kadar. Aralık 2026'da batı ve güneye genişledi.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      28.3399,
-      -81.404
-     ],
-     [
-      28.3423,
-      -81.4097
-     ],
-     [
-      28.3471,
-      -81.412
-     ],
-     [
-      28.4073,
-      -81.4126
-     ],
-     [
-      28.5497,
-      -81.4054
-     ],
-     [
-      28.5569,
-      -81.3998
-     ],
-     [
-      28.5573,
-      -81.3822
-     ],
-     [
-      28.5498,
-      -81.375
-     ],
-     [
-      28.3686,
-      -81.365
-     ],
-     [
-      28.3413,
-      -81.3844
-     ],
-     [
-      28.3399,
-      -81.404
-     ]
-    ]
-   ],
-   "areaBasis": "Callahan, Southchase, Downtown Orlando",
-   "source2": "https://waymo.com/whereyoucango"
-  },
-  {
-   "name": "Phoenix, AZ",
-   "coords": [
-    33.4484,
-    -112.074
-   ],
-   "category": "Herkese açık",
-   "description": "7/24 hizmet; Phoenix metropol alanında 315 mil² (~816 km²).",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      33.4255,
-      -111.7665
-     ],
-     [
-      33.4184,
-      -111.7668
-     ],
-     [
-      33.4113,
-      -111.7674
-     ],
-     [
-      33.4043,
-      -111.7684
-     ],
-     [
-      33.3973,
-      -111.7699
-     ],
-     [
-      33.3903,
-      -111.7717
-     ],
-     [
-      33.3835,
-      -111.774
-     ],
-     [
-      33.3767,
-      -111.7767
-     ],
-     [
-      33.3701,
-      -111.7798
-     ],
-     [
-      33.3636,
-      -111.7832
-     ],
-     [
-      33.3573,
-      -111.787
-     ],
-     [
-      33.3511,
-      -111.7912
-     ],
-     [
-      33.3451,
-      -111.7958
-     ],
-     [
-      33.3393,
-      -111.8007
-     ],
-     [
-      33.3337,
-      -111.8059
-     ],
-     [
-      33.3283,
-      -111.8115
-     ],
-     [
-      33.3231,
-      -111.8174
-     ],
-     [
-      33.3182,
-      -111.8235
-     ],
-     [
-      33.3136,
-      -111.83
-     ],
-     [
-      33.3092,
-      -111.8367
-     ],
-     [
-      33.3051,
-      -111.8436
-     ],
-     [
-      33.3013,
-      -111.8508
-     ],
-     [
-      33.2978,
-      -111.8582
-     ],
-     [
-      33.2946,
-      -111.8658
-     ],
-     [
-      33.2918,
-      -111.8736
-     ],
-     [
-      33.2892,
-      -111.8816
-     ],
-     [
-      33.287,
-      -111.8896
-     ],
-     [
-      33.2851,
-      -111.8979
-     ],
-     [
-      33.2835,
-      -111.9062
-     ],
-     [
-      33.2823,
-      -111.9145
-     ],
-     [
-      33.2814,
-      -111.923
-     ],
-     [
-      33.2809,
-      -111.9315
-     ],
-     [
-      33.2807,
-      -111.94
-     ],
-     [
-      33.2809,
-      -111.9485
-     ],
-     [
-      33.2814,
-      -111.957
-     ],
-     [
-      33.2823,
-      -111.9655
-     ],
-     [
-      33.2835,
-      -111.9738
-     ],
-     [
-      33.2851,
-      -111.9821
-     ],
-     [
-      33.287,
-      -111.9904
-     ],
-     [
-      33.2892,
-      -111.9984
-     ],
-     [
-      33.2918,
-      -112.0064
-     ],
-     [
-      33.2946,
-      -112.0142
-     ],
-     [
-      33.2978,
-      -112.0218
-     ],
-     [
-      33.3013,
-      -112.0292
-     ],
-     [
-      33.3051,
-      -112.0364
-     ],
-     [
-      33.3092,
-      -112.0433
-     ],
-     [
-      33.3136,
-      -112.05
-     ],
-     [
-      33.3182,
-      -112.0565
-     ],
-     [
-      33.3231,
-      -112.0626
-     ],
-     [
-      33.3283,
-      -112.0685
-     ],
-     [
-      33.3337,
-      -112.0741
-     ],
-     [
-      33.3393,
-      -112.0793
-     ],
-     [
-      33.3451,
-      -112.0842
-     ],
-     [
-      33.3511,
-      -112.0888
-     ],
-     [
-      33.3573,
-      -112.093
-     ],
-     [
-      33.3636,
-      -112.0968
-     ],
-     [
-      33.3701,
-      -112.1002
-     ],
-     [
-      33.3767,
-      -112.1033
-     ],
-     [
-      33.3835,
-      -112.106
-     ],
-     [
-      33.3903,
-      -112.1083
-     ],
-     [
-      33.3973,
-      -112.1101
-     ],
-     [
-      33.4043,
-      -112.1116
-     ],
-     [
-      33.4113,
-      -112.1126
-     ],
-     [
-      33.4184,
-      -112.1132
-     ],
-     [
-      33.4255,
-      -112.1135
-     ],
-     [
-      33.4326,
-      -112.1132
-     ],
-     [
-      33.4397,
-      -112.1126
-     ],
-     [
-      33.4467,
-      -112.1116
-     ],
-     [
-      33.4537,
-      -112.1101
-     ],
-     [
-      33.4607,
-      -112.1083
-     ],
-     [
-      33.4675,
-      -112.106
-     ],
-     [
-      33.4743,
-      -112.1033
-     ],
-     [
-      33.4809,
-      -112.1002
-     ],
-     [
-      33.4874,
-      -112.0968
-     ],
-     [
-      33.4937,
-      -112.093
-     ],
-     [
-      33.4999,
-      -112.0888
-     ],
-     [
-      33.5059,
-      -112.0842
-     ],
-     [
-      33.5117,
-      -112.0793
-     ],
-     [
-      33.5173,
-      -112.0741
-     ],
-     [
-      33.5227,
-      -112.0685
-     ],
-     [
-      33.5279,
-      -112.0626
-     ],
-     [
-      33.5328,
-      -112.0565
-     ],
-     [
-      33.5374,
-      -112.05
-     ],
-     [
-      33.5418,
-      -112.0433
-     ],
-     [
-      33.5459,
-      -112.0364
-     ],
-     [
-      33.5497,
-      -112.0292
-     ],
-     [
-      33.5532,
-      -112.0218
-     ],
-     [
-      33.5564,
-      -112.0142
-     ],
-     [
-      33.5592,
-      -112.0064
-     ],
-     [
-      33.5618,
-      -111.9984
-     ],
-     [
-      33.564,
-      -111.9904
-     ],
-     [
-      33.5659,
-      -111.9821
-     ],
-     [
-      33.5675,
-      -111.9738
-     ],
-     [
-      33.5687,
-      -111.9655
-     ],
-     [
-      33.5696,
-      -111.957
-     ],
-     [
-      33.5701,
-      -111.9485
-     ],
-     [
-      33.5703,
-      -111.94
-     ],
-     [
-      33.5701,
-      -111.9315
-     ],
-     [
-      33.5696,
-      -111.923
-     ],
-     [
-      33.5687,
-      -111.9145
-     ],
-     [
-      33.5675,
-      -111.9062
-     ],
-     [
-      33.5659,
-      -111.8979
-     ],
-     [
-      33.564,
-      -111.8896
-     ],
-     [
-      33.5618,
-      -111.8816
-     ],
-     [
-      33.5592,
-      -111.8736
-     ],
-     [
-      33.5564,
-      -111.8658
-     ],
-     [
-      33.5532,
-      -111.8582
-     ],
-     [
-      33.5497,
-      -111.8508
-     ],
-     [
-      33.5459,
-      -111.8436
-     ],
-     [
-      33.5418,
-      -111.8367
-     ],
-     [
-      33.5374,
-      -111.83
-     ],
-     [
-      33.5328,
-      -111.8235
-     ],
-     [
-      33.5279,
-      -111.8174
-     ],
-     [
-      33.5227,
-      -111.8115
-     ],
-     [
-      33.5173,
-      -111.8059
-     ],
-     [
-      33.5117,
-      -111.8007
-     ],
-     [
-      33.5059,
-      -111.7958
-     ],
-     [
-      33.4999,
-      -111.7912
-     ],
-     [
-      33.4937,
-      -111.787
-     ],
-     [
-      33.4874,
-      -111.7832
-     ],
-     [
-      33.4809,
-      -111.7798
-     ],
-     [
-      33.4743,
-      -111.7767
-     ],
-     [
-      33.4675,
-      -111.774
-     ],
-     [
-      33.4607,
-      -111.7717
-     ],
-     [
-      33.4537,
-      -111.7699
-     ],
-     [
-      33.4467,
-      -111.7684
-     ],
-     [
-      33.4397,
-      -111.7674
-     ],
-     [
-      33.4326,
-      -111.7668
-     ],
-     [
-      33.4255,
-      -111.7665
-     ]
-    ]
-   ],
-   "areaBasis": "Waymo'nun verdiği 315 mil² büyüklüğünde, Tempe merkezli bir daire (yer adı verilmediği için)"
-  },
-  {
-   "name": "San Antonio, TX",
-   "coords": [
-    29.4241,
-    -98.4936
-   ],
-   "category": "Herkese açık",
-   "description": "Herkes 7/24 binebilir.",
-   "source": "https://waymo.com/whereyoucango",
-   "areaBasis": "Waymo bu şehir için yer adı vermediği için alan çizilmedi."
-  },
-  {
-   "name": "San Diego, CA",
-   "coords": [
-    32.7157,
-    -117.1611
-   ],
-   "category": "Herkese açık",
-   "description": "Herkes 7/24 binebilir.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      32.6972,
-      -117.1806
-     ],
-     [
-      32.7,
-      -117.1867
-     ],
-     [
-      32.8187,
-      -117.2884
-     ],
-     [
-      32.8463,
-      -117.2884
-     ],
-     [
-      32.8935,
-      -117.2563
-     ],
-     [
-      32.894,
-      -117.2424
-     ],
-     [
-      32.8908,
-      -117.2373
-     ],
-     [
-      32.7245,
-      -117.1413
-     ],
-     [
-      32.7046,
-      -117.1395
-     ],
-     [
-      32.6986,
-      -117.1429
-     ],
-     [
-      32.6972,
-      -117.1806
-     ]
-    ]
-   ],
-   "areaBasis": "Downtown San Diego, La Jolla",
-   "source2": "https://waymo.com/blog/shorts/more-places/"
-  },
-  {
-   "name": "San Francisco Körfez Bölgesi, CA",
-   "coords": [
-    37.5585,
-    -122.2711
-   ],
-   "category": "Herkese açık",
-   "description": "7/24 hizmet; San Francisco'dan San Jose'ye kadar yarımada boyunca.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      37.3689,
-      -121.8726
-     ],
-     [
-      37.3663,
-      -121.8739
-     ],
-     [
-      37.3674,
-      -121.8766
-     ],
-     [
-      37.3706,
-      -121.8753
-     ],
-     [
-      37.3689,
-      -121.8726
-     ]
-    ],
-    [
-     [
-      37.3379,
-      -121.8911
-     ],
-     [
-      37.3339,
-      -121.8911
-     ],
-     [
-      37.3359,
-      -121.8931
-     ],
-     [
-      37.3379,
-      -121.8911
-     ]
-    ],
-    [
-     [
-      37.8172,
-      -122.5336
-     ],
-     [
-      37.8268,
-      -122.5241
-     ],
-     [
-      37.824,
-      -122.4971
-     ],
-     [
-      37.8284,
-      -122.4919
-     ],
-     [
-      37.8289,
-      -122.4818
-     ],
-     [
-      37.8351,
-      -122.4788
-     ],
-     [
-      37.8348,
-      -122.4709
-     ],
-     [
-      37.8539,
-      -122.4217
-     ],
-     [
-      37.9315,
-      -122.4329
-     ],
-     [
-      37.8852,
-      -122.3726
-     ],
-     [
-      37.8117,
-      -122.3448
-     ],
-     [
-      37.7074,
-      -122.2796
-     ],
-     [
-      37.7062,
-      -122.4027
-     ],
-     [
-      37.6958,
-      -122.4133
-     ],
-     [
-      37.7021,
-      -122.4307
-     ],
-     [
-      37.7021,
-      -122.4374
-     ],
-     [
-      37.6989,
-      -122.4404
-     ],
-     [
-      37.7004,
-      -122.4469
-     ],
-     [
-      37.6932,
-      -122.4507
-     ],
-     [
-      37.6882,
-      -122.444
-     ],
-     [
-      37.6844,
-      -122.4437
-     ],
-     [
-      37.6838,
-      -122.4634
-     ],
-     [
-      37.6786,
-      -122.4679
-     ],
-     [
-      37.6726,
-      -122.4637
-     ],
-     [
-      37.6696,
-      -122.4596
-     ],
-     [
-      37.6727,
-      -122.4529
-     ],
-     [
-      37.6681,
-      -122.4449
-     ],
-     [
-      37.6734,
-      -122.4371
-     ],
-     [
-      37.6699,
-      -122.4287
-     ],
-     [
-      37.6753,
-      -122.4188
-     ],
-     [
-      37.669,
-      -122.4025
-     ],
-     [
-      37.6742,
-      -122.3943
-     ],
-     [
-      37.6734,
-      -122.2505
-     ],
-     [
-      37.6339,
-      -122.2207
-     ],
-     [
-      37.6335,
-      -122.4012
-     ],
-     [
-      37.6183,
-      -122.4017
-     ],
-     [
-      37.6071,
-      -122.3839
-     ],
-     [
-      37.6083,
-      -122.3505
-     ],
-     [
-      37.6012,
-      -122.3474
-     ],
-     [
-      37.601,
-      -122.287
-     ],
-     [
-      37.5741,
-      -122.2861
-     ],
-     [
-      37.565,
-      -122.2775
-     ],
-     [
-      37.5514,
-      -122.2797
-     ],
-     [
-      37.536,
-      -122.2734
-     ],
-     [
-      37.536,
-      -122.2631
-     ],
-     [
-      37.542,
-      -122.2601
-     ],
-     [
-      37.5435,
-      -122.2548
-     ],
-     [
-      37.5482,
-      -122.2539
-     ],
-     [
-      37.5558,
-      -122.2457
-     ],
-     [
-      37.5691,
-      -122.2454
-     ],
-     [
-      37.5739,
-      -122.2413
-     ],
-     [
-      37.5736,
-      -122.1976
-     ],
-     [
-      37.5704,
-      -122.1943
-     ],
-     [
-      37.5698,
-      -122.1775
-     ],
-     [
-      37.5634,
-      -122.1756
-     ],
-     [
-      37.5628,
-      -122.169
-     ],
-     [
-      37.5579,
-      -122.1667
-     ],
-     [
-      37.553,
-      -122.1524
-     ],
-     [
-      37.499,
-      -122.1083
-     ],
-     [
-      37.4716,
-      -122.0685
-     ],
-     [
-      37.4473,
-      -122.0879
-     ],
-     [
-      37.4379,
-      -122.0878
-     ],
-     [
-      37.4374,
-      -122.0676
-     ],
-     [
-      37.4317,
-      -122.0659
-     ],
-     [
-      37.431,
-      -122.062
-     ],
-     [
-      37.4639,
-      -122.0613
-     ],
-     [
-      37.4657,
-      -122.0588
-     ],
-     [
-      37.4612,
-      -122.0512
-     ],
-     [
-      37.4612,
-      -122.0447
-     ],
-     [
-      37.4452,
-      -122.0432
-     ],
-     [
-      37.4197,
-      -121.9953
-     ],
-     [
-      37.4194,
-      -121.9857
-     ],
-     [
-      37.4157,
-      -121.9823
-     ],
-     [
-      37.4203,
-      -121.9671
-     ],
-     [
-      37.4117,
-      -121.9601
-     ],
-     [
-      37.4018,
-      -121.9404
-     ],
-     [
-      37.3848,
-      -121.9343
-     ],
-     [
-      37.3761,
-      -121.9387
-     ],
-     [
-      37.373,
-      -121.9332
-     ],
-     [
-      37.3635,
-      -121.9345
-     ],
-     [
-      37.3483,
-      -121.9277
-     ],
-     [
-      37.3367,
-      -121.9306
-     ],
-     [
-      37.3355,
-      -121.9476
-     ],
-     [
-      37.3293,
-      -121.9481
-     ],
-     [
-      37.326,
-      -121.9447
-     ],
-     [
-      37.3214,
-      -121.9465
-     ],
-     [
-      37.3211,
-      -122.0051
-     ],
-     [
-      37.3357,
-      -122.0085
-     ],
-     [
-      37.3309,
-      -122.0199
-     ],
-     [
-      37.3355,
-      -122.0232
-     ],
-     [
-      37.3366,
-      -122.0344
-     ],
-     [
-      37.3284,
-      -122.0552
-     ],
-     [
-      37.3409,
-      -122.0667
-     ],
-     [
-      37.3541,
-      -122.0659
-     ],
-     [
-      37.3574,
-      -122.0789
-     ],
-     [
-      37.3646,
-      -122.0812
-     ],
-     [
-      37.3607,
-      -122.0892
-     ],
-     [
-      37.3654,
-      -122.0972
-     ],
-     [
-      37.3856,
-      -122.0982
-     ],
-     [
-      37.3871,
-      -122.1071
-     ],
-     [
-      37.3951,
-      -122.1055
-     ],
-     [
-      37.4031,
-      -122.1202
-     ],
-     [
-      37.3955,
-      -122.1255
-     ],
-     [
-      37.3864,
-      -122.1261
-     ],
-     [
-      37.3893,
-      -122.1307
-     ],
-     [
-      37.3867,
-      -122.137
-     ],
-     [
-      37.392,
-      -122.1436
-     ],
-     [
-      37.3899,
-      -122.1504
-     ],
-     [
-      37.3934,
-      -122.1665
-     ],
-     [
-      37.382,
-      -122.1691
-     ],
-     [
-      37.3772,
-      -122.1658
-     ],
-     [
-      37.3674,
-      -122.1689
-     ],
-     [
-      37.3534,
-      -122.1633
-     ],
-     [
-      37.3503,
-      -122.1699
-     ],
-     [
-      37.3422,
-      -122.1703
-     ],
-     [
-      37.3392,
-      -122.1663
-     ],
-     [
-      37.3338,
-      -122.166
-     ],
-     [
-      37.3324,
-      -122.1588
-     ],
-     [
-      37.3255,
-      -122.1563
-     ],
-     [
-      37.333,
-      -122.1465
-     ],
-     [
-      37.3311,
-      -122.1302
-     ],
-     [
-      37.2922,
-      -122.1338
-     ],
-     [
-      37.2921,
-      -122.149
-     ],
-     [
-      37.2857,
-      -122.1526
-     ],
-     [
-      37.2939,
-      -122.1682
-     ],
-     [
-      37.3028,
-      -122.1662
-     ],
-     [
-      37.3101,
-      -122.1722
-     ],
-     [
-      37.3116,
-      -122.1816
-     ],
-     [
-      37.3179,
-      -122.1817
-     ],
-     [
-      37.3238,
-      -122.1871
-     ],
-     [
-      37.3303,
-      -122.1831
-     ],
-     [
-      37.3596,
-      -122.2044
-     ],
-     [
-      37.3705,
-      -122.2036
-     ],
-     [
-      37.3894,
-      -122.1866
-     ],
-     [
-      37.3928,
-      -122.172
-     ],
-     [
-      37.402,
-      -122.1689
-     ],
-     [
-      37.3982,
-      -122.1557
-     ],
-     [
-      37.4065,
-      -122.1582
-     ],
-     [
-      37.4132,
-      -122.154
-     ],
-     [
-      37.4183,
-      -122.1594
-     ],
-     [
-      37.4282,
-      -122.1533
-     ],
-     [
-      37.4386,
-      -122.1657
-     ],
-     [
-      37.4302,
-      -122.1736
-     ],
-     [
-      37.4319,
-      -122.1816
-     ],
-     [
-      37.428,
-      -122.187
-     ],
-     [
-      37.4178,
-      -122.1913
-     ],
-     [
-      37.4196,
-      -122.2009
-     ],
-     [
-      37.415,
-      -122.2124
-     ],
-     [
-      37.4178,
-      -122.2246
-     ],
-     [
-      37.4247,
-      -122.2304
-     ],
-     [
-      37.4346,
-      -122.2143
-     ],
-     [
-      37.4329,
-      -122.2023
-     ],
-     [
-      37.4391,
-      -122.2041
-     ],
-     [
-      37.4541,
-      -122.192
-     ],
-     [
-      37.4594,
-      -122.1974
-     ],
-     [
-      37.4635,
-      -122.1945
-     ],
-     [
-      37.4666,
-      -122.1891
-     ],
-     [
-      37.4631,
-      -122.1833
-     ],
-     [
-      37.4628,
-      -122.1712
-     ],
-     [
-      37.4687,
-      -122.1664
-     ],
-     [
-      37.4815,
-      -122.2072
-     ],
-     [
-      37.4739,
-      -122.2125
-     ],
-     [
-      37.4687,
-      -122.2107
-     ],
-     [
-      37.4571,
-      -122.2196
-     ],
-     [
-      37.4554,
-      -122.2256
-     ],
-     [
-      37.4467,
-      -122.2299
-     ],
-     [
-      37.4522,
-      -122.2399
-     ],
-     [
-      37.4524,
-      -122.2469
-     ],
-     [
-      37.4453,
-      -122.2567
-     ],
-     [
-      37.4467,
-      -122.2645
-     ],
-     [
-      37.4635,
-      -122.2829
-     ],
-     [
-      37.4682,
-      -122.2924
-     ],
-     [
-      37.4767,
-      -122.285
-     ],
-     [
-      37.4942,
-      -122.3002
-     ],
-     [
-      37.4992,
-      -122.3073
-     ],
-     [
-      37.5016,
-      -122.3209
-     ],
-     [
-      37.5107,
-      -122.3283
-     ],
-     [
-      37.514,
-      -122.3404
-     ],
-     [
-      37.5215,
-      -122.3424
-     ],
-     [
-      37.5267,
-      -122.3369
-     ],
-     [
-      37.5313,
-      -122.3435
-     ],
-     [
-      37.5392,
-      -122.343
-     ],
-     [
-      37.5437,
-      -122.3392
-     ],
-     [
-      37.5502,
-      -122.3426
-     ],
-     [
-      37.5636,
-      -122.3338
-     ],
-     [
-      37.5654,
-      -122.3379
-     ],
-     [
-      37.5592,
-      -122.3535
-     ],
-     [
-      37.5639,
-      -122.3569
-     ],
-     [
-      37.568,
-      -122.354
-     ],
-     [
-      37.5743,
-      -122.3561
-     ],
-     [
-      37.578,
-      -122.3638
-     ],
-     [
-      37.5777,
-      -122.3735
-     ],
-     [
-      37.5664,
-      -122.3939
-     ],
-     [
-      37.6181,
-      -122.4447
-     ],
-     [
-      37.6158,
-      -122.4514
-     ],
-     [
-      37.6271,
-      -122.4607
-     ],
-     [
-      37.6253,
-      -122.4693
-     ],
-     [
-      37.63,
-      -122.4743
-     ],
-     [
-      37.6343,
-      -122.4748
-     ],
-     [
-      37.6414,
-      -122.4697
-     ],
-     [
-      37.6603,
-      -122.478
-     ],
-     [
-      37.6626,
-      -122.4813
-     ],
-     [
-      37.6592,
-      -122.4908
-     ],
-     [
-      37.6652,
-      -122.498
-     ],
-     [
-      37.7058,
-      -122.5016
-     ],
-     [
-      37.7068,
-      -122.5768
-     ],
-     [
-      37.76,
-      -122.5833
-     ],
-     [
-      37.7879,
-      -122.5898
-     ],
-     [
-      37.8161,
-      -122.6181
-     ],
-     [
-      37.8172,
-      -122.5336
-     ]
-    ],
-    [
-     [
-      37.8184,
-      -123.1405
-     ],
-     [
-      37.8251,
-      -123.1182
-     ],
-     [
-      37.82,
-      -123.0809
-     ],
-     [
-      37.8056,
-      -123.0522
-     ],
-     [
-      37.7959,
-      -123.0414
-     ],
-     [
-      37.7796,
-      -123.0319
-     ],
-     [
-      37.774,
-      -123.0006
-     ],
-     [
-      37.7655,
-      -122.9858
-     ],
-     [
-      37.7503,
-      -122.9718
-     ],
-     [
-      37.7336,
-      -122.9486
-     ],
-     [
-      37.7159,
-      -122.9378
-     ],
-     [
-      37.6973,
-      -122.9337
-     ],
-     [
-      37.6759,
-      -122.9395
-     ],
-     [
-      37.6621,
-      -122.9475
-     ],
-     [
-      37.6502,
-      -122.9621
-     ],
-     [
-      37.6398,
-      -122.9863
-     ],
-     [
-      37.6383,
-      -123.0014
-     ],
-     [
-      37.6434,
-      -123.0279
-     ],
-     [
-      37.6487,
-      -123.0418
-     ],
-     [
-      37.6661,
-      -123.0651
-     ],
-     [
-      37.689,
-      -123.0768
-     ],
-     [
-      37.6995,
-      -123.0876
-     ],
-     [
-      37.7116,
-      -123.0943
-     ],
-     [
-      37.7107,
-      -123.1052
-     ],
-     [
-      37.7149,
-      -123.1269
-     ],
-     [
-      37.7362,
-      -123.1579
-     ],
-     [
-      37.7551,
-      -123.1718
-     ],
-     [
-      37.7761,
-      -123.1758
-     ],
-     [
-      37.7982,
-      -123.1676
-     ],
-     [
-      37.8184,
-      -123.1405
-     ]
-    ]
-   ],
-   "areaBasis": "San Francisco'dan San Jose'ye (Berryessa) yarımada şehirleri",
-   "source2": "https://waymo.com/blog/shorts/more-places/"
-  },
-  {
-   "name": "Tampa, FL",
-   "coords": [
-    27.9506,
-    -82.4572
-   ],
-   "category": "Herkese açık",
-   "description": "Herkes 7/24 binebilir. Aralık 2026'da alan neredeyse iki katına çıktı (Ballast Point'ten Uptown'a).",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      27.8846,
-      -82.4716
-     ],
-     [
-      27.8805,
-      -82.4763
-     ],
-     [
-      27.8807,
-      -82.4844
-     ],
-     [
-      27.8848,
-      -82.4889
-     ],
-     [
-      27.8921,
-      -82.4903
-     ],
-     [
-      28.0722,
-      -82.4332
-     ],
-     [
-      28.077,
-      -82.4266
-     ],
-     [
-      28.0764,
-      -82.3987
-     ],
-     [
-      28.0706,
-      -82.394
-     ],
-     [
-      28.0519,
-      -82.3942
-     ],
-     [
-      27.8846,
-      -82.4716
-     ]
-    ]
-   ],
-   "areaBasis": "Ballast Point, Downtown Tampa, Uptown (USF çevresi)",
-   "source2": "https://waymo.com/blog/shorts/holidays-expansion-26/"
-  },
-  {
-   "name": "Denver, CO",
-   "coords": [
-    39.7392,
-    -104.9903
-   ],
-   "category": "Kademeli açılıyor",
-   "description": "Yolcular kademeli olarak ekleniyor.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      39.687,
-      -104.9344
-     ],
-     [
-      39.688,
-      -104.945
-     ],
-     [
-      39.7344,
-      -105.0036
-     ],
-     [
-      39.7439,
-      -105.0079
-     ],
-     [
-      39.7562,
-      -105.0083
-     ],
-     [
-      39.7617,
-      -105.001
-     ],
-     [
-      39.7779,
-      -104.8882
-     ],
-     [
-      39.7733,
-      -104.8841
-     ],
-     [
-      39.7678,
-      -104.8841
-     ],
-     [
-      39.693,
-      -104.921
-     ],
-     [
-      39.687,
-      -104.9344
-     ]
-    ]
-   ],
-   "areaBasis": "Union Station, Downtown, Cherry Creek, Park Hill, Central Park, Glendale"
-  },
-  {
-   "name": "Houston, TX",
-   "coords": [
-    29.7604,
-    -95.3698
-   ],
-   "category": "Kademeli açılıyor",
-   "description": "Yolcular kademeli olarak ekleniyor. Aralık 2026'da şehir merkezinin doğusuna ve The Heights'a genişledi.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      29.7327,
-      -95.3079
-     ],
-     [
-      29.7293,
-      -95.3148
-     ],
-     [
-      29.7377,
-      -95.3671
-     ],
-     [
-      29.7734,
-      -95.4144
-     ],
-     [
-      29.8032,
-      -95.4466
-     ],
-     [
-      29.8132,
-      -95.448
-     ],
-     [
-      29.8206,
-      -95.4319
-     ],
-     [
-      29.8213,
-      -95.3717
-     ],
-     [
-      29.7588,
-      -95.2965
-     ],
-     [
-      29.7508,
-      -95.2955
-     ],
-     [
-      29.7327,
-      -95.3079
-     ]
-    ]
-   ],
-   "areaBasis": "Downtown Houston, Houston Heights, Toyota Center, Second Ward (downtown'ın doğusu)",
-   "source2": "https://waymo.com/blog/2026/02/dallas-houston-san-antonio-orlando/"
-  },
-  {
-   "name": "Las Vegas, NV",
-   "coords": [
-    36.1699,
-    -115.1398
-   ],
-   "category": "Kademeli açılıyor",
-   "description": "Yolcular kademeli olarak ekleniyor. Kasım 2026'da kuzeye (Downtown, Fremont Street, Arts District) genişledi.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      36.0203,
-      -115.2953
-     ],
-     [
-      36.0245,
-      -115.313
-     ],
-     [
-      36.0536,
-      -115.3236
-     ],
-     [
-      36.1299,
-      -115.3232
-     ],
-     [
-      36.1369,
-      -115.3189
-     ],
-     [
-      36.1518,
-      -115.2811
-     ],
-     [
-      36.1887,
-      -115.1472
-     ],
-     [
-      36.1892,
-      -115.1252
-     ],
-     [
-      36.1862,
-      -115.1189
-     ],
-     [
-      36.1339,
-      -115.0767
-     ],
-     [
-      36.1277,
-      -115.0762
-     ],
-     [
-      36.123,
-      -115.0802
-     ],
-     [
-      36.0339,
-      -115.2576
-     ],
-     [
-      36.0203,
-      -115.2953
-     ]
-    ]
-   ],
-   "areaBasis": "Boulder Junction, Las Vegas Strip, Sahara Avenue, Spring Valley, Winchester, Downtown, Fremont Street, Arts District",
-   "source2": "https://waymo.com/blog/2026/09/ride-in-las-vegas/"
-  },
-  {
-   "name": "Atlanta, GA",
-   "coords": [
-    33.749,
-    -84.388
-   ],
-   "category": "Uber üzerinden",
-   "description": "Yalnızca Uber uygulamasıyla; South Atlanta'dan Downtown ve Buckhead'e kadar.",
-   "source": "https://waymo.com/whereyoucango",
-   "area": [
-    [
-     [
-      33.7132,
-      -84.3756
-     ],
-     [
-      33.7056,
-      -84.3824
-     ],
-     [
-      33.7108,
-      -84.3911
-     ],
-     [
-      33.7636,
-      -84.3938
-     ],
-     [
-      33.8413,
-      -84.3874
-     ],
-     [
-      33.8478,
-      -84.3795
-     ],
-     [
-      33.8459,
-      -84.3744
-     ],
-     [
-      33.8404,
-      -84.3716
-     ],
-     [
-      33.7132,
-      -84.3756
-     ]
-    ]
-   ],
-   "areaBasis": "South Atlanta, Downtown Atlanta, Buckhead"
-  },
-  {
-   "name": "Austin, TX",
-   "coords": [
-    30.2672,
-    -97.7431
-   ],
-   "category": "Uber üzerinden",
-   "description": "Yalnızca Uber uygulamasıyla; Kuzey Austin'den Güney Austin'e kadar.",
-   "source": "https://waymo.com/whereyoucango",
-   "areaBasis": "Waymo bu şehir için yer adı vermediği için alan çizilmedi."
-  },
-  {
-   "name": "Baltimore, MD",
-   "coords": [
-    39.2904,
-    -76.6122
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Boston, MA",
-   "coords": [
-    42.3601,
-    -71.0589
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Charlotte, NC",
-   "coords": [
-    35.2271,
-    -80.8431
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Chicago, IL",
-   "coords": [
-    41.8781,
-    -87.6298
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Detroit, MI",
-   "coords": [
-    42.3314,
-    -83.0458
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Londra, Birleşik Krallık",
-   "coords": [
-    51.5074,
-    -0.1278
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Minneapolis, MN",
-   "coords": [
-    44.9778,
-    -93.265
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "New Orleans, LA",
-   "coords": [
-    29.9511,
-    -90.0715
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "New York, NY",
-   "coords": [
-    40.7128,
-    -74.006
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Philadelphia, PA",
-   "coords": [
-    39.9526,
-    -75.1652
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Pittsburgh, PA",
-   "coords": [
-    40.4406,
-    -79.9959
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Portland, OR",
-   "coords": [
-    45.5152,
-    -122.6784
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Sacramento, CA",
-   "coords": [
-    38.5816,
-    -121.4944
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Seattle, WA",
-   "coords": [
-    47.6062,
-    -122.3321
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "St. Louis, MO",
-   "coords": [
-    38.627,
-    -90.1994
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Tokyo, Japonya",
-   "coords": [
-    35.6762,
-    139.6503
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  },
-  {
-   "name": "Washington, DC",
-   "coords": [
-    38.9072,
-    -77.0369
-   ],
-   "category": "Sıradaki şehirler",
-   "description": "Waymo'nun \"Up Next\" (sıradaki) listesinde. Henüz yolcu hizmeti yok.",
-   "source": "https://waymo.com/rides/"
-  }
- ],
- "regions": [],
- "categories": {
-  "Herkese açık": "#22c55e",
-  "Kademeli açılıyor": "#facc15",
-  "Uber üzerinden": "#38bdf8",
-  "Sıradaki şehirler": "#a78bfa"
- }
 };
