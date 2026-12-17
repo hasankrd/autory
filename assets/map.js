@@ -10,7 +10,7 @@
     `<span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span>` +
     `<p>${esc(it.description)}</p>` +
     (safeUrl(it.source) || safeUrl(it.source2) ? `<p class="pop-src">Kaynak: ${[it.source, it.source2].filter(safeUrl).map(u => link(u, u.replace(/^https:\/\//, ''))).join(' · ')}</p>` : '') +
-    (it.category !== 'Sıradaki şehirler' ? `<p><a class="pop-btn" href="https://waymo.com/whereyoucango" target="_blank" rel="noopener">Hizmet alanını Waymo'nun resmi haritasında gör ↗</a></p>` : '');
+    (it.waymoArea ? `<p><a class="pop-btn" href="https://waymo.com/whereyoucango/?area=${encodeURIComponent(it.waymoArea)}" target="_blank" rel="noopener">${it.category === 'Sıradaki şehirler' ? 'Waymo\'nun resmi haritasında gör ↗' : 'Hizmet alanını Waymo\'nun resmi haritasında gör ↗'}</a></p>` : '');
 
   const map = L.map('world-map', {
     worldCopyJump: true,
