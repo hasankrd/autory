@@ -9,7 +9,9 @@
   const popup = it => `<strong>${esc(it.name)}</strong><br>` +
     `<span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span>` +
     `<p>${esc(it.description)}</p>` +
-    (safeUrl(it.source) ? `<p class="pop-src">Kaynak: ${link(it.source, it.source.replace(/^https:\/\//, ''))}</p>` : '');
+    (it.areaBasis ? `<p class="pop-approx">${it.area ? '≈ Yaklaşık alan. Dayanak: ' : ''}${esc(it.areaBasis)}</p>` : '') +
+    ((safeUrl(it.source) || safeUrl(it.source2)) ? `<p class="pop-src">Kaynak: ${[it.source, it.source2].filter(safeUrl).map(u => link(u, u.replace(/^https:\/\//, ''))).join(' · ')}${it.area ? ' · sınırlar © OpenStreetMap' : ''}</p>` : '') +
+    (it.area ? `<p class="pop-src">${link('https://waymo.com/whereyoucango', 'Kesin sınırlar: Waymo resmi haritası')}</p>` : '');
 
   const map = L.map('world-map', {
     worldCopyJump: true,
@@ -59,6 +61,12 @@
   });
 
   data.locations.forEach(p => {
+    if (p.area) {
+      const poly = L.polygon(p.area.map(ring => [ring]), {   // her halka ayrı çokgen (delik değil)
+        color: colorOf(p.category), weight: 2, dashArray: '6 4', fillOpacity: 0.22
+      }).bindPopup(popup(p)).addTo(map);
+      p._area = poly;
+    }
     const layer = L.circleMarker(p.coords, {
       radius: 7, color: '#fff', weight: 2, fillColor: colorOf(p.category), fillOpacity: 1
     }).bindPopup(popup(p)).bindTooltip(esc(p.name), { direction: 'top', offset: [0, -6] }).addTo(map);
@@ -82,8 +90,9 @@
   list.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    const { layer } = layers[b.dataset.i];
-    if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [30, 30] });
+    const { layer, item } = layers[b.dataset.i];
+    if (item._area) map.fitBounds(item._area.getBounds(), { padding: [30, 30] });
+    else if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [30, 30] });
     else map.setView(layer.getLatLng(), 9);
     layer.openPopup();
     if (window.innerWidth <= 640) { panel.classList.add('collapsed'); toggle.setAttribute('aria-expanded', false); }

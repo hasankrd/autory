@@ -72,3 +72,4 @@ body {
 .map-info a, .pop-src a { color: var(--accent); text-decoration: underline; }
 .map-info .src-title { color: var(--text); font-weight: 600; }
 .pop-src { font-size: .78rem; }
+.pop-approx { font-size: .78rem; color: #fde68a !important; }
