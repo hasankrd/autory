@@ -91,7 +91,8 @@
     const b = e.target.closest('button');
     if (!b) return;
     const { layer, item } = layers[b.dataset.i];
-    if (item._area) map.fitBounds(item._area.getBounds(), { padding: [30, 30] });
+    const pad = window.innerWidth > 640 && !panel.classList.contains('collapsed') ? { paddingTopLeft: [320, 30], paddingBottomRight: [30, 30] } : { padding: [30, 30] };
+    if (item._area) map.fitBounds(item._area.getBounds(), pad);
     else if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [30, 30] });
     else map.setView(layer.getLatLng(), 9);
     layer.openPopup();

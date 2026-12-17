@@ -7,7 +7,7 @@
 
 window.MAP_DATA = {
  "updated": "17 Aralık 2026",
- "note": "Mavi tonlu alanlar YAKLAŞIKTIR. Waymo kesin sınırları açık veri olarak yayınlamıyor ve sitesindeki haritanın kopyalanmasına izin vermiyor. Alanlar, Waymo'nun yazılı olarak adını verdiği semt ve yerlerin OpenStreetMap sınırlarını çevreleyen bir zarf olarak çizildi. Kesin sınırlar için Waymo'nun resmi haritasına bakın.",
+ "note": "Kesikli çizgiyle çizilmiş renkli alanlar YAKLAŞIKTIR. Waymo kesin sınırları açık veri olarak yayınlamıyor ve sitesindeki haritanın kopyalanmasına izin vermiyor. Alanlar, Waymo'nun yazılı olarak adını verdiği semt ve yerlerin OpenStreetMap sınırlarını çevreleyen bir zarf olarak çizildi. Kesin sınırlar için Waymo'nun resmi haritasına bakın.",
  "sources": [
   {
    "label": "Waymo – Where you can go",
