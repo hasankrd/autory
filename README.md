@@ -1,15 +1,14 @@
 # Autory
 
-Otonom araçlar web sitesi (şablon). Sade HTML, CSS ve JavaScript; derleme adımı yok.
+Otonom araç konum ve bölgelerini gösteren tam ekran dünya haritası. Sade HTML, CSS ve JavaScript; derleme adımı yok.
 
-- `index.html`: sayfa içeriği. Köşeli parantez içindeki `[...]` yerleri doldurulacak.
-- `assets/style.css`: renkler ve stiller (renkler en üstteki `:root` değişkenlerinde).
-- `assets/main.js`: mobil menü ve hero animasyonu.
+- `index.html`: sayfa iskeleti (harita + sol üstteki liste paneli).
+- `assets/map-data.js`: **konum ve bölge verileri**. Yeni nokta için `locations`, yeni bölge için `regions` listesine öğe ekleyin. Koordinatlar `[enlem, boylam]` biçimindedir.
+- `assets/map.js`: haritayı çizen kod.
+- `assets/style.css`: stiller.
+
+Harita [Leaflet](https://leafletjs.com) ile çiziliyor. Altlık: Esri World Imagery uydu görüntüsü + Esri World Boundaries and Places (sınırlar ve yer adları).
+
+Dosyalar değişince `index.html` içindeki `?v=N` sayılarını artırın, yoksa tarayıcılar eski dosyayı gösterebilir.
 
 Yayın: GitHub Pages, `main` dalı, kök klasör (`/`).
-
-## Harita
-
-Konum ve bölgeler `assets/map-data.js` dosyasında. Yeni bir nokta için `locations` listesine,
-yeni bir bölge için `regions` listesine öğe ekleyin. Koordinatlar `[enlem, boylam]` biçimindedir.
-Harita [Leaflet](https://leafletjs.com) ile çiziliyor, altlık: Esri World Imagery uydu görüntüsü + Esri World Boundaries and Places (sınırlar ve yer adları).

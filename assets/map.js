@@ -8,7 +8,7 @@
   const map = L.map('world-map', {
     worldCopyJump: true,
     minZoom: 2,
-    scrollWheelZoom: false
+    zoomControl: false
   }).setView([25, 10], 2);
 
   // Uydu görüntüsü (Esri World Imagery)
@@ -22,9 +22,15 @@
     maxZoom: 18
   }).addTo(map);
 
-  // Haritaya tıklanınca tekerlekle yakınlaştırma açılsın (sayfa kaydırmayı engellememek için)
-  map.on('click', () => map.scrollWheelZoom.enable());
-  map.on('mouseout', () => map.scrollWheelZoom.disable());
+  L.control.zoom({ position: 'topright' }).addTo(map);
+
+  // Panel aç/kapa
+  const panel = document.getElementById('panel');
+  const toggle = document.getElementById('panel-toggle');
+  toggle.addEventListener('click', () => {
+    const collapsed = panel.classList.toggle('collapsed');
+    toggle.setAttribute('aria-expanded', !collapsed);
+  });
 
   const layers = [];
 
@@ -58,6 +64,6 @@
     if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 7, padding: [30, 30] });
     else map.setView(layer.getLatLng(), 8);
     layer.openPopup();
-    document.getElementById('world-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.innerWidth <= 640) { panel.classList.add('collapsed'); toggle.setAttribute('aria-expanded', false); }
   });
 }
