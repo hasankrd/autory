@@ -7,9 +7,20 @@
 
   const map = L.map('world-map', {
     worldCopyJump: true,
-    minZoom: 2,
-    zoomControl: false
-  }).setView([25, 10], 2);
+    zoomControl: false,
+    maxBounds: [[-85, -540], [85, 540]],   // dikeyde dünyanın dışına kaymasın
+    maxBoundsViscosity: 1
+  });
+
+  // Ekran yüksekliğine göre en küçük yakınlaştırma: dünya ekranı dikeyde hep doldursun
+  const fitMinZoom = () => {
+    const z = Math.ceil(Math.log2(window.innerHeight / 256));
+    map.setMinZoom(Math.max(z, 1));
+    if (map.getZoom() < map.getMinZoom()) map.setZoom(map.getMinZoom());
+  };
+  fitMinZoom();
+  map.setView([25, 10], Math.max(2, map.getMinZoom()));
+  window.addEventListener('resize', fitMinZoom);
 
   // Uydu görüntüsü (Esri World Imagery)
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
