@@ -75,3 +75,36 @@ body {
 
 .pop-btn { display: inline-block; margin-top: 4px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: #fff !important; font-weight: 600; text-decoration: none; }
 .pop-btn:hover { background: #0284c7; }
+
+/* Şirket listesi */
+.section-title { font-size: .75rem; font-weight: 600; color: var(--muted); padding: 14px 4px 6px; }
+.company-list { list-style: none; display: grid; gap: 6px; }
+.company-btn {
+  width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.company-btn:hover, .company-btn:focus-visible { border-color: var(--accent); outline: none; }
+.company-btn.active { border-color: var(--accent); background: rgba(14,165,233,.12); }
+.company-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #0b1120; flex: none; }
+.company-name { display: flex; flex-direction: column; flex: 1; font-weight: 600; }
+.company-name small { font-weight: 400; color: var(--muted); font-size: .78rem; }
+.company-open { color: var(--muted); font-size: 1.1rem; }
+
+/* Tam ekran şirket penceresi */
+.modal { position: fixed; inset: 0; z-index: 2000; background: var(--bg); overflow-y: auto; }
+.modal[hidden] { display: none; }
+.modal-inner { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.modal-kicker { color: var(--accent); font-weight: 600; font-size: .85rem; }
+.modal-head h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 4px 0 8px; }
+.modal-site { color: var(--accent); text-decoration: underline; }
+.modal-close {
+  width: 48px; height: 48px; flex: none; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.04); color: var(--text); font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.modal-close:hover, .modal-close:focus-visible { border-color: var(--accent); outline: none; }
+.modal-body { display: grid; gap: 20px; margin-top: 28px; }
+.modal-section { background: #0f172a; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.modal-section h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.placeholder { color: var(--muted); }

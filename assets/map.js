@@ -1,17 +1,11 @@
-// Dünya haritası (Leaflet). Veriler assets/map-data.js dosyasından gelir.
+// Dünya haritası (Leaflet). Şirket verileri assets/companies/*.js dosyalarından gelir.
 {
-  const data = window.MAP_DATA || { locations: [], regions: [], categories: {}, sources: [] };
-  const regions = data.regions || [];
-  const colorOf = c => data.categories[c] || '#0ea5e9';
+  const companies = window.COMPANIES || [];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '';
   const link = (u, text) => safeUrl(u) ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
-  const popup = it => `<strong>${esc(it.name)}</strong><br>` +
-    `<span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span>` +
-    `<p>${esc(it.description)}</p>` +
-    (safeUrl(it.source) || safeUrl(it.source2) ? `<p class="pop-src">Kaynak: ${[it.source, it.source2].filter(safeUrl).map(u => link(u, u.replace(/^https:\/\//, ''))).join(' · ')}</p>` : '') +
-    (it.waymoArea ? `<p><a class="pop-btn" href="https://waymo.com/whereyoucango/?area=${encodeURIComponent(it.waymoArea)}" target="_blank" rel="noopener">${it.category === 'Sıradaki şehirler' ? 'Waymo\'nun resmi haritasında gör ↗' : 'Hizmet alanını Waymo\'nun resmi haritasında gör ↗'}</a></p>` : '');
 
+  // ---------- Harita ----------
   const map = L.map('world-map', {
     worldCopyJump: true,
     zoomControl: false,
@@ -42,7 +36,7 @@
 
   L.control.zoom({ position: 'topright' }).addTo(map);
 
-  // Panel aç/kapa
+  // ---------- Panel ----------
   const panel = document.getElementById('panel');
   const toggle = document.getElementById('panel-toggle');
   toggle.addEventListener('click', () => {
@@ -50,53 +44,106 @@
     toggle.setAttribute('aria-expanded', !collapsed);
   });
 
-  const layers = [];
+  const companyList = document.getElementById('company-list');
+  const legendEl = document.getElementById('map-legend');
+  const listEl = document.getElementById('map-list');
+  const infoEl = document.getElementById('map-info');
+  const cityTitle = document.getElementById('city-title');
 
-  regions.forEach(r => {
-    const layer = L.polygon(r.polygon, {
-      color: colorOf(r.category), weight: 2, fillOpacity: 0.18
-    }).bindPopup(popup(r)).addTo(map);
-    layers.push({ item: r, layer, type: 'Bölge' });
-  });
+  const group = L.layerGroup().addTo(map);
+  let layers = [];
 
-  data.locations.forEach(p => {
-    const layer = L.circleMarker(p.coords, {
-      radius: 7, color: '#fff', weight: 2, fillColor: colorOf(p.category), fillOpacity: 1
-    }).bindPopup(popup(p)).bindTooltip(esc(p.name), { direction: 'top', offset: [0, -6] }).addTo(map);
-    layers.push({ item: p, layer, type: 'Konum' });
-  });
+  // Bir şirketi seç: haritadaki noktaları, lejantı, şehir listesini ve kaynakları o şirkete göre çiz
+  function selectCompany(c) {
+    group.clearLayers();
+    layers = [];
+    const colorOf = cat => (c.categories || {})[cat] || c.color || '#0ea5e9';
+    const popup = it => `<strong>${esc(it.name)}</strong><br>` +
+      `<span class="pop-cat" style="color:${colorOf(it.category)}">${esc(it.category)}</span>` +
+      `<p>${esc(it.description)}</p>` +
+      (safeUrl(it.source) || safeUrl(it.source2) ? `<p class="pop-src">Kaynak: ${[it.source, it.source2].filter(safeUrl).map(u => link(u, u.replace(/^https:\/\//, ''))).join(' · ')}</p>` : '') +
+      (it.waymoArea ? `<p><a class="pop-btn" href="https://waymo.com/whereyoucango/?area=${encodeURIComponent(it.waymoArea)}" target="_blank" rel="noopener">${it.category === 'Sıradaki şehirler' ? 'Waymo\'nun resmi haritasında gör ↗' : 'Hizmet alanını Waymo\'nun resmi haritasında gör ↗'}</a></p>` : '');
 
-  // Lejant (her kategoride kaç öğe var)
-  const count = c => layers.filter(l => l.item.category === c).length;
-  document.getElementById('map-legend').innerHTML = Object.entries(data.categories)
-    .map(([name, color]) => `<span><i style="background:${color}"></i>${esc(name)} (${count(name)})</span>`).join('');
+    (c.locations || []).forEach(p => {
+      const layer = L.circleMarker(p.coords, {
+        radius: 7, color: '#fff', weight: 2, fillColor: colorOf(p.category), fillOpacity: 1
+      }).bindPopup(popup(p)).bindTooltip(esc(p.name), { direction: 'top', offset: [0, -6] }).addTo(group);
+      layers.push({ item: p, layer });
+    });
 
-  // Kategoriye göre gruplanmış liste: tıklanınca o konuma/bölgeye git
-  const list = document.getElementById('map-list');
-  list.innerHTML = Object.keys(data.categories).map(cat => {
-    const rows = layers.map((l, i) => [l, i]).filter(([l]) => l.item.category === cat);
-    if (!rows.length) return '';
-    return `<li class="group">${esc(cat)}</li>` + rows.map(([l, i]) =>
-      `<li><button type="button" data-i="${i}"><i style="background:${colorOf(cat)}"></i><span>${esc(l.item.name)}</span></button></li>`
-    ).join('');
-  }).join('');
-  list.addEventListener('click', e => {
+    cityTitle.textContent = `${c.name} şehirleri`;
+    const count = cat => layers.filter(l => l.item.category === cat).length;
+    legendEl.innerHTML = Object.entries(c.categories || {})
+      .map(([name, color]) => `<span><i style="background:${color}"></i>${esc(name)} (${count(name)})</span>`).join('');
+
+    listEl.innerHTML = Object.keys(c.categories || {}).map(cat => {
+      const rows = layers.map((l, i) => [l, i]).filter(([l]) => l.item.category === cat);
+      if (!rows.length) return '';
+      return `<li class="group">${esc(cat)}</li>` + rows.map(([l, i]) =>
+        `<li><button type="button" data-i="${i}"><i style="background:${colorOf(cat)}"></i><span>${esc(l.item.name)}</span></button></li>`
+      ).join('');
+    }).join('');
+
+    infoEl.innerHTML =
+      (c.note ? `<p>${esc(c.note)}</p>` : '') +
+      (c.updated ? `<p>Son güncelleme: ${esc(c.updated)}</p>` : '') +
+      ((c.sources || []).length ? `<p class="src-title">Kaynaklar</p><ul>${c.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('')}</ul>` : '');
+
+    companyList.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.id === c.id));
+  }
+
+  listEl.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    const { layer, item } = layers[b.dataset.i];
-    const pad = window.innerWidth > 640 && !panel.classList.contains('collapsed') ? { paddingTopLeft: [320, 30], paddingBottomRight: [30, 30] } : { padding: [30, 30] };
-    if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 10, ...pad });
-    else map.setView(layer.getLatLng(), 9);
+    const { layer } = layers[b.dataset.i];
+    map.setView(layer.getLatLng(), 9);
     layer.openPopup();
     if (window.innerWidth <= 640) { panel.classList.add('collapsed'); toggle.setAttribute('aria-expanded', false); }
   });
 
-  // Not, güncelleme tarihi ve kaynaklar
-  const info = document.getElementById('map-info');
-  if (info) {
-    info.innerHTML =
-      (data.note ? `<p>${esc(data.note)}</p>` : '') +
-      (data.updated ? `<p>Son güncelleme: ${esc(data.updated)}</p>` : '') +
-      ((data.sources || []).length ? `<p class="src-title">Kaynaklar</p><ul>${data.sources.map(s => `<li>${link(s.url, s.label)}</li>`).join('')}</ul>` : '');
+  // ---------- Şirket listesi ----------
+  companyList.innerHTML = companies.map(c =>
+    `<li><button type="button" class="company-btn" data-id="${esc(c.id)}">` +
+    `<span class="company-mark" style="background:${esc(c.color || '#0ea5e9')}">${esc(c.name.charAt(0))}</span>` +
+    `<span class="company-name">${esc(c.name)}<small>${(c.locations || []).length} şehir · detaylar için tıklayın</small></span>` +
+    `<span class="company-open" aria-hidden="true">⤢</span></button></li>`
+  ).join('');
+
+  companyList.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const c = companies.find(x => x.id === b.dataset.id);
+    if (!c) return;
+    selectCompany(c);
+    openModal(c);
+  });
+
+  // ---------- Tam ekran şirket penceresi ----------
+  const modal = document.getElementById('company-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSite = document.getElementById('modal-site');
+  const modalClose = document.getElementById('modal-close');
+  let lastFocus = null;
+
+  function openModal(c) {
+    lastFocus = document.activeElement;
+    modalTitle.textContent = c.name;
+    if (safeUrl(c.website)) {
+      modalSite.href = c.website;
+      modalSite.textContent = c.website.replace(/^https:\/\//, '').replace(/\/$/, '') + ' ↗';
+      modalSite.hidden = false;
+    } else {
+      modalSite.hidden = true;
+    }
+    modal.hidden = false;
+    modalClose.focus();
   }
+  function closeModal() {
+    modal.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+  modalClose.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  if (companies.length) selectCompany(companies[0]);
 }

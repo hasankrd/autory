@@ -1,11 +1,18 @@
-// HARİTA VERİLERİ: Waymo hizmet alanları
-// Kaynaklar aşağıdaki "sources" listesinde; her konumun kendi "source" bağlantısı var.
-// Yeni nokta için "locations", çokgen bölge için "regions" listesine öğe ekleyin.
-// "waymoArea": Waymo haritasında şehri seçen kısa ad (https://waymo.com/whereyoucango/?area=...).
-// Koordinatlar [enlem, boylam] biçimindedir. Şehir koordinatları şehir merkezidir (yaklaşık).
-// regions öğesi örneği: { name, category, description, source, polygon: [[enlem, boylam], ...] }
+// ŞİRKET VERİSİ: Waymo
+// Yeni şirket eklemek için bu dosyayı kopyalayın (ör. assets/companies/zoox.js),
+// "id", "name" ve listeleri değiştirin, sonra index.html'e <script> satırını ekleyin.
+//
+// locations: haritadaki noktalar. Her biri: name, coords [enlem, boylam], category, description,
+//   source (kaynak linki), waymoArea (Waymo haritasında şehri seçen kısa ad, yalnızca Waymo için).
+// categories: lejanttaki kategori adları ve renkleri.
+// sources: panelin altındaki kaynak listesi.
 
-window.MAP_DATA = {
+window.COMPANIES = window.COMPANIES || [];
+window.COMPANIES.push({
+  "id": "waymo",
+  "name": "Waymo",
+  "website": "https://waymo.com/",
+  "color": "#22c55e",
   "updated": "17 Aralık 2026",
   "note": "Waymo kesin hizmet alanı sınırlarını yalnızca kendi haritasında gösteriyor. Bir şehre tıklayıp \"Waymo'nun resmi haritasında gör\" butonuyla o şehri Waymo'nun haritasında açabilirsiniz.",
   "sources": [
@@ -409,4 +416,4 @@ window.MAP_DATA = {
     "Uber üzerinden": "#38bdf8",
     "Sıradaki şehirler": "#a78bfa"
   }
-};
+});

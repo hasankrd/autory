@@ -3,7 +3,7 @@
 Otonom araç konum ve bölgelerini gösteren tam ekran dünya haritası. Sade HTML, CSS ve JavaScript; derleme adımı yok.
 
 - `index.html`: sayfa iskeleti (harita + sol üstteki liste paneli).
-- `assets/map-data.js`: **Waymo hizmet alanı verileri** (kaynaklarıyla). Yeni nokta için `locations`, yeni bölge için `regions` listesine öğe ekleyin. Koordinatlar `[enlem, boylam]` biçimindedir.
+- `assets/companies/waymo.js`: **Waymo verileri** (kaynaklarıyla). Yeni şirket için bu dosyayı kopyalayıp `index.html`e ekleyin.
 - `assets/map.js`: haritayı çizen kod.
 - `assets/style.css`: stiller.
 
