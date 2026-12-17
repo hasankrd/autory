@@ -9,12 +9,17 @@
     worldCopyJump: true,
     minZoom: 2,
     scrollWheelZoom: false
-  }).setView([30, 15], 2);
+  }).setView([25, 10], 2);
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları',
-    maxZoom: 19,
-    className: 'dark-tiles'
+  // Uydu görüntüsü (Esri World Imagery)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Görüntü &copy; <a href="https://www.esri.com">Esri</a>, Maxar, Earthstar Geographics, GIS User Community',
+    maxZoom: 18
+  }).addTo(map);
+
+  // Ülke sınırları ve şehir/yer adları (Esri World Boundaries and Places)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 18
   }).addTo(map);
 
   // Haritaya tıklanınca tekerlekle yakınlaştırma açılsın (sayfa kaydırmayı engellememek için)

@@ -12,4 +12,4 @@ Yayın: GitHub Pages, `main` dalı, kök klasör (`/`).
 
 Konum ve bölgeler `assets/map-data.js` dosyasında. Yeni bir nokta için `locations` listesine,
 yeni bir bölge için `regions` listesine öğe ekleyin. Koordinatlar `[enlem, boylam]` biçimindedir.
-Harita [Leaflet](https://leafletjs.com) ile çiziliyor, altlık: OpenStreetMap karoları (CSS ile koyulaştırılmış).
+Harita [Leaflet](https://leafletjs.com) ile çiziliyor, altlık: Esri World Imagery uydu görüntüsü + Esri World Boundaries and Places (sınırlar ve yer adları).
